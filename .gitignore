@@ -1,0 +1,13 @@
+*.aux
+*.bbl
+*.blg
+*.dep
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.spl
+*.synctex.gz
+*.toc
+main.pdf
+__pycache__/

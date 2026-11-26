@@ -1,12 +1,15 @@
+% Compile from this directory with latexmk -pdf main.tex.
+% Regenerate the spectra with python3 figures/make_spectra.py /path/to/HiggsSSC.
+% Regenerate the mock calendar and daily data with python3 figures/make_timeline.py.
 \documentclass[a4paper,11pt]{article}
 \usepackage{jheppub} % for details on the use of the package, please see the JINST-author-manual
 \usepackage{lineno}
 \usepackage{feynmp-auto}
-\usepackage{subfigure}
-\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{flafter}
 \usepackage{mathabx}
 \usepackage{nicematrix}
-\usepackage{tikz-feynman}
+% \usepackage{tikz-feynman} % for future Feynman diagrams
 \usepackage[T1]{fontenc}
 \usepackage{xcolor}
 \usepackage{pdflscape}
@@ -24,7 +27,8 @@
 \title{\boldmath What if? Alternate Timeline Higgs Physics at the Superconducting SuperCollider}
 
 \author[1]{Andreas Papaefstathiou,}
-\author[1]{Students,}
+\author[1]{Tyler Poole}
+\author[1]{and Manoli Pratikakis}
 %
 \affiliation[1]{Department of Physics, Kennesaw State University, 830 Polytechnic Lane, Marietta, GA 30060, USA}
 
@@ -32,14 +36,15 @@
 
 \emailAdd{apapaefs@kennesaw.edu}
 
-\abstract{We investigate the consequences of an alternate timeline in which the U.S. Superconducting Super Collider (SSC) was completed and operated, providing the setting for the discovery of the Higgs boson and for early precision studies of its properties. Using this counterfactual scenario as a didactic framework, we review the essential elements of the Higgs mechanism and electroweak symmetry breaking, and introduce the main tools of Higgs phenomenology at hadron colliders, including production and decay channels, background estimation, and the basic logic of signal extraction. We then outline representative measurement strategies that an SSC program could have pursued and discuss how such a program might have influenced the subsequent trajectory of particle physics as a field.} 
+\abstract{We investigate a counterfactual in which the Superconducting Super Collider operated as a 40~TeV proton--proton collider. We use the search for a 125~GeV Standard Model Higgs boson in one experiment to illustrate how production rates, event selection and background estimation determine discovery sensitivity. We combine untagged diphoton, lepton-tagged diphoton and four-lepton candidates in a search over an unknown mass. With our central background estimates the probability of reaching global $5\sigma$ is 50\% at 2.30~fb$^{-1}$ and 90\% at 3.86~fb$^{-1}$. These exposures correspond to 2.77 and 4.64 months at the assumed design delivery of 10~fb$^{-1}$ per year.}
+% Revisit the abstract when the sections on Higgs properties and the historical discussion are complete.
 
 \begin{document}
 
 
 
 \maketitle
-\flushbottom
+\raggedbottom
 
 \section{Introduction}\label{sec:intro}
 
@@ -48,177 +53,107 @@ Understanding the structure of nature in terms of fundamental particles and thei
 Despite the fact that the Tevatron was the last operating high-energy hadron collider in the U.S., it was not the only planned one. In particular, the Superconducting Super Collider (SSC), nicknamed Desertron, originated as an idea in the 1970s and was proposed in the mid-/late-1980s. The SSC started as just an idea among scientists in the 1970s to improve the study of particle physics. By 1983, the U.S. Department of Energy recommended building the project. In 1987, the 54-mile ($\sim$87 km) super collider that would have been several times larger than the LHC. 
 In 1993, when the SSC project was 20\% finished, two billion dollars had already been spent, and 14.7 miles of the 54 mile oval tunnel to house the machine was already dug, Congress voted to terminate the project. We will not discuss the politics or arguments that led to the cancelation of the project here. Instead, our goal is to imagine an alternate timeline where the SSC was eventually built and operated, and given what we already know about the Higgs boson from the LHC discovery and subsequent characterization, try to assess the impact of the SSC on Higgs physics. 
 
-The article is organized as follows... 
+% Complete the introduction and its outline after the discussion is drafted.
 
 
 \section{The Higgs Mechanism}\label{sec:mechanism}
 
-\APtodo{Goal: Explain the Higgs mechanism of electroweak symmetry breaking.}
+In the Standard Model the Higgs field has a vacuum expectation value $v$.
+At tree level a fermion of mass $m_f$ couples to the physical Higgs boson with
+strength $m_f/v$, and the Higgs coupling to a pair of massive vector bosons
+is proportional to $m_V^2/v$. Both search channels exploit these interactions.
+The coupling to gluons arises through a quark loop and permits abundant
+Higgs production in proton collisions. The two-photon decay proceeds through
+charged-particle loops. In $H\to ZZ^*\to4\ell$ at 125~GeV, at least one of
+the two $Z$ bosons is off shell. This gives the lower-mass lepton pair a
+different spectrum from the pair near the $Z$ pole.
+% Teaching note for a later draft: expand the derivation of electroweak symmetry breaking.
 
 \section{Higgs Boson Phenomenology at the SSC}\label{sec:pheno}
+\input{sections/samples}
 
-Useful references:
-\begin{itemize}
-    \item Higgs physics at the GEM detector, ref.~\cite{Mrenna:1993zz}, found at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-93-373.pdf}.
-    \item SSC parameter overview at \url{https://indico.cern.ch/event/223094/contributions/468468/attachments/365478/508697/SSC_Parameter_Review.pdf}. 
-    \item Technical details on the luminosity (probably too technical) at \url{https://lss.fnal.gov/conf/C860623/p1.pdf}. 
-    \item Muons at the SSC at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-92-176.pdf}.
-    \item Calorimetry at the SSC at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-91-000009.pdf} and SDC detector notes at \url{https://lss.fnal.gov/archive/other/sdc/sdc-92-396.pdf}. Contain some information on resolution etc..
-\end{itemize}
+\section{Event reconstruction and selection}\label{sec:detector}
+\label{sec:searches}
+We reconstruct two Higgs decay modes and divide the diphoton sample
+according to the presence of an isolated lepton. This gives three search
+categories with different signal yields and background compositions.
+\subsection{Reconstructing a narrow resonance}\label{sec:signalvsbkg}
 
-\subsection{Higgs Boson Production at Hadron Colliders}\label{sec:production}
+The observable common to the searches is the invariant mass of the Higgs
+decay products. For two photons with transverse momenta $p_{T1}$ and
+$p_{T2}$, pseudorapidity difference $\Delta\eta$ and azimuthal separation
+$\Delta\phi$,
+\begin{equation}
+ m_{\gamma\gamma}^2=2p_{T1}p_{T2}\big[\cosh(\Delta\eta)-\cos(\Delta\phi)\big].
+\end{equation}
+For four leptons we add the four measured momenta and take the invariant
+mass of their sum. A 125~GeV Higgs produces a peak in either distribution.
+Direct production of the same particles gives a continuum under the peak.
+Finite detector resolution spreads the peak over several mass bins. The bins
+on either side help determine how much continuum to expect underneath it.
 
-\APtodo{Goal: Discuss how Higgs bosons are produced at hadron colliders. Calculate the cross section at leading order, next to leading order or higher.}
+\input{sections/selection}
 
-\subsection{Higgs Boson Decays}\label{sec:decays}
+\FloatBarrier
+\input{sections/observables}
+\FloatBarrier
+\section{Expected mass spectra}\label{sec:spectra}
+\input{sections/spectra}
 
-\APtodo{Goal: Discuss how Higgs bosons decay.}
+\FloatBarrier
+\section{Discovery sensitivity}\label{sec:analysis}
+With a known background expectation $B$, Poisson counting gives a standard
+deviation $\sqrt{B}$. When $B$ is large and the signal yield $S$ is small
+compared with $B$, $S/\sqrt{B}$ estimates the significance of a counting
+experiment. In the untagged category the shape of the peak and the uncertainty
+in the continuum both carry information. In four leptons, a change of one
+event can appreciably alter the background probability. The combination
+accounts for these differences.
 
-\subsection{Searching for Higgs Bosons at Hadron Colliders}\label{sec:searches}
+\input{sections/inference}
+\FloatBarrier
 
-\subsubsection{Signal and Background}
+\section{Measuring Higgs Boson Properties}\label{sec:properties}
 
-Suppose we are looking for the final state
-\[
-H \to \gamma\gamma \, .
-\]
-This is the \emph{signal}.
+% \APtodo{Goal: discuss possible measurements of the properties of the Higgs boson (mass, CP, self-coupling) at the SSC.}
+\textit{Section reserved for the subsequent study of Higgs properties.}
 
-In general, at colliders there will be other processes that can mimic this final state, for example
-\[
-q\bar{q} \to \gamma\gamma,
-\]
-as well as many other background processes.
+\section{Discussion}\label{sec:discussion}
 
-These processes have exactly the same experimental signature as our signal. They cannot be separated from the signal even in principle. In fact, some background processes \textit{interfere}, in the quantum-mechanical sense, with the signal. For example,
-\[
-gg \to \gamma\gamma
-\]
-interferes with
-\[
-gg \to H \to \gamma\gamma.
-\]
-We will ignore this effect here.
-% Put diagram(s) here if desired.
+\input{sections/ssc-timeline}
+\FloatBarrier
+\input{sections/lep-energy}
 
-\subsubsection{Statistical Significance}
+% \APtodo{Goal: Disuss what the impact would have been. For example, compare and contrast to the LHC. Speculate on the future beyond the LHC and SSC.}
 
-Our goal is to detect the presence of \(H \to \gamma\gamma\) on top of the background. This implies that the presence of the Higgs signal has to be statistically significant. In essence, what we are comparing is \(\gamma\gamma\) production with \(H \to \gamma\gamma\) versus \(\gamma\gamma\) production without it, i.e.\ the null hypothesis.
+% Further historical interpretation may be developed here.
 
-If the number of events is large enough, we can assume that they are Gaussian distributed. The statistical uncertainty on the number of background-only events is then
-\[
-\sqrt{B},
-\]
-if the expected number of background-only events is \(B\).
+% Useful references:
+% \begin{itemize}
+%     \item Higgs physics at the GEM detector, ref.~\cite{Mrenna:1993zz}, found at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-93-373.pdf}.
+%     \item SSC parameter overview at \url{https://indico.cern.ch/event/223094/contributions/468468/attachments/365478/508697/SSC_Parameter_Review.pdf}.
+%     \item Technical details on the luminosity (probably too technical) at \url{https://lss.fnal.gov/conf/C860623/p1.pdf}.
+%     \item Muons at the SSC at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-92-176.pdf}.
+%     \item Calorimetry at the SSC at \url{https://lss.fnal.gov/archive/other/ssc/ssc-gem-tn-91-000009.pdf} and SDC detector notes at \url{https://lss.fnal.gov/archive/other/sdc/sdc-92-396.pdf}. Contain some information on resolution etc..
+% \end{itemize}
 
-If we have a signal \(S\), then its statistical significance is approximately
-\[
-\Sigma \approx \frac{S}{\sqrt{B}}.
-\]
-If $\Simga$ is large, that means that one can distinguish between a fluctuation in the background (of order the error, $\sqrt{B}$) and a real signal.
+\section{Conclusions}\label{sec:conclusions}
 
-\subsubsection{Interpretation of the Significance}
-
-The quantity \(\Sigma\) is the number of standard deviations above background. You can think of this as asking: how many background standard deviations away from \(B\) is the signal contribution \(S\)? In order to claim discovery, a common rule of thumb is to aim for
-\[
-\Sigma \gtrsim 5.
-\]
-For ``evidence'' of the existence of a signal, one usually takes
-\[
-\Sigma \gtrsim 3.
-\]
-
-So the goal of the analysis is to maximize
-\[
-\frac{S}{\sqrt{B}}.
-\]
-
-To do this, we need to look at several observables and apply cuts that have a high efficiency for the signal and a low efficiency for the background.
-
-% Put diagram here if desired.
-
-\subsubsection{Useful Observables}
-
-In this example, one can plot:
-\[
-p_T(\gamma_1), \qquad p_T(\gamma_2),
-\]
-the transverse momenta of the two photons. One can also consider:
-\begin{itemize}
-    \item the angle between the photons,
-    \[
-    \Delta \phi(\gamma,\gamma),
-    \]
-    \item the angular distance between the photons,
-    \[
-    \Delta R(\gamma,\gamma),
-    \]
-    \item the invariant mass of the diphoton system,
-    \[
-    m_{\gamma\gamma}.
-    \]
-\end{itemize}
-
-The invariant mass \(m_{\gamma\gamma}\) will be very sharply peaked around
-\[
-125~\text{GeV},
-\]
-but we cannot use it to reject all background, since the detector has finite resolution, for example of order
-\[
-\pm 1~\text{GeV}.
-\]
-
-\subsubsection{Optimizing the Analysis}
-
-The first step is to plot these observables for signal and background, and then decide where to apply cuts in order to optimize
-\[
-\Sigma \approx \frac{S}{\sqrt{B}}.
-\]
-
-Note that \(S\) should not be too low. Otherwise, if
-\[
-S \sim 0,
-\]
-we will not observe any signal.
-
-\subsubsection{Correlations and Advanced Techniques}
-
-Note that there are correlations between the observable quantities that we construct.
-
-Advanced techniques can take these into account, for example:
-\begin{itemize}
-    \item boosted decision trees,
-    \item machine learning methods,
-    \item other multivariate approaches.
-\end{itemize}
-
-These can be explored later.
-
-\subsubsection{Signal and Backgrounds}\label{sec:signalvsbkg}
-
-\APtodo{Goal: To discuss the signal and backgrounds, and calculate their cross sections and generate events at the highest order possible.}
-
-\subsubsection{Detector Simulation}\label{sec:detector}
-
-\APtodo{Goal: to understand how detector effects (triggers, efficiencies, tagging) affect the analysis, and implement some rudimentary simulation of these effects.}
-
-\subsubsection{Extraction of the Higgs Boson Signal}\label{sec:analysis}
-
-\APtodo{Goal: Discuss how to extract the signal from the background using cut-based or machine-learning analyses.}
-
-\subsection{Measuring Higgs Boson Properties}\label{sec:properties}
-
-\APtodo{Goal: discuss possible measurements of the properties of the Higgs boson (mass, CP, self-coupling) at the SSC.}
-
-\section{Discussion and Conclusions}\label{sec:conclusions}
-
-\APtodo{Goal: Disuss what the impact would have been. For example, compare and contrast to the LHC. Speculate on the future beyond the LHC and SSC.}
+For one 40~TeV SSC experiment searching the specified mass ranges, the
+three-channel combination has a 50\% probability of global $5\sigma$ at
+2.30~fb$^{-1}$ and a 90\% probability at 3.86~fb$^{-1}$ for a 125~GeV
+Higgs boson. Adding four leptons reduces the median luminosity by 48\%
+relative to the two photon categories alone. The four-lepton heavy-flavour
+rate and the pace of machine commissioning both matter for a calendar
+forecast. With a first full season in 2003, the two luminosity histories
+studied here place the public presentation of a median-sensitivity sample
+in 2004 or 2005.
 
 \acknowledgments
 
 We acknowledge support by the National Science Foundation under Grant No.\ PHY 2210161 and the US Department of Energy, Office of Science, Office of Nuclear Physics under Award Number DE-SC0025728.
 
 \bibliographystyle{JHEP}
-\bibliography{biblio.bib}
+\bibliography{biblio}
 
 \end{document}
