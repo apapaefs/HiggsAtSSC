@@ -1,111 +1,74 @@
 \subsection{Statistical procedure}\label{sec:stat-procedure}
 
-We test for a narrow resonance at a common mass $m$ in the three categories.
-At each hypothesised mass, the untagged diphoton input is a weighted sum of
-the mass-bin counts. The weights select the expected peak shape while allowing
-the smooth continuum to vary. We approximate fluctuations of this score by a
-Gaussian and calibrate its response at 125~GeV to the sideband likelihood,
-including the uncertainty in a signal-shaped component of the background.
-The mass bins share the covariance measured from the weighted background
-simulation. As a check on the size of this correction, in the inclusive
-diphoton search with gluon-fusion signal alone at fixed mass, the calibration
-raises the median $5\sigma$ exposure from 3.01 to 3.61~fb$^{-1}$.
+We test for a narrow resonance at a common mass $m$ in the three categories. At each hypothesised mass, the untagged diphoton input is a weighted sum of the mass-bin counts. The weights select the expected peak shape while allowing the smooth continuum to vary. We approximate fluctuations of this score by a Gaussian and calibrate its response at 125~GeV to the sideband likelihood, including the uncertainty in a signal-shaped component of the background. The mass bins share the covariance measured from the weighted background simulation. As a check on the size of this correction, in the inclusive diphoton search with gluon-fusion signal alone at fixed mass, the calibration raises the median $5\sigma$ exposure from 3.01 to 3.61~fb$^{-1}$.
 
-The lepton-tagged diphoton and four-lepton mass windows contain few events.
-We use their integer counts directly. For a category with expected signal
-and background yields $s$ and $b$, a count of $n$ contributes
-$n\ln(1+s/b)-s$ to the log likelihood ratio of signal plus background to
-background alone. Thus an event in a window with a larger $s/b$ carries
-more weight. We add the count contributions to the untagged diphoton score
-in log likelihood units. We model the four-lepton count as statistically
-independent of the two photon categories. Summing over the two Poisson counts
-and integrating the Gaussian tail gives the probability $p_{\rm loc}(m)$
-that background alone produces an excess at least as significant at that
-mass~\cite{Cowan:2010js}.
+The lepton-tagged diphoton and four-lepton mass windows contain few events. We use their integer counts directly. For a category with expected signal and background yields $s$ and $b$, a count of $n$ contributes $n\ln(1+s/b)-s$ to the log likelihood ratio of signal plus background to background alone. Thus an event in a window with a larger $s/b$ carries more weight. We add the count contributions to the untagged diphoton score in log likelihood units. We model the four-lepton count as statistically independent of the two photon categories. Summing over the two Poisson counts and integrating the Gaussian tail gives the probability $p_{\rm loc}(m)$ that background alone produces an excess at least as significant at that mass~\cite{Cowan:2010js}.
 
-We translate the diphoton peak shape from the 125~GeV simulation to each
-trial mass. For the tagged channel the relative signal weights away from
-125~GeV follow the published benchmark rates~\cite{Mrenna:1993zz}. The
-signal injected in simulated experiments always has mass 125~GeV.
-The search tests masses every 0.5~GeV, from 80 to 160~GeV in untagged
-diphotons, from 80 to 140~GeV in lepton-tagged diphotons, and from 110
-to 135~GeV in four leptons. Let $u$ denote the smallest local $p$-value
-in one simulated experiment. The global probability includes the opportunity
-for an upward fluctuation anywhere on this grid~\cite{Gross:2010qma},
+We translate the diphoton peak shape from the 125~GeV simulation to each trial mass. For the tagged channel the relative signal weights away from 125~GeV follow the published benchmark rates~\cite{Mrenna:1993zz}. The signal injected in simulated experiments always has mass 125~GeV. The search tests masses every 0.5~GeV, from 80 to 160~GeV in untagged diphotons, from 80 to 140~GeV in lepton-tagged diphotons, and from 110 to 135~GeV in four leptons. Let $u$ denote the smallest local $p$-value in one simulated experiment. The global probability includes the opportunity for an upward fluctuation anywhere on this grid~\cite{Gross:2010qma},
 \begin{equation}
   p_{\rm glob}(u) =
     {\rm Pr}_{b}\!\left[\min_m p_{\rm loc}(m) \leq u\right].
   \label{eq:ssc-global-p}
 \end{equation}
-Neighbouring mass hypotheses share diphoton bins and events in overlapping
-counting windows. To sample the rare background tail, we generate experiments
-conditional on a crossing at one randomly chosen mass and weight each by the
-inverse number of masses at which it crosses. At the median discovery
-exposure, a local $5.87\sigma$ excess corresponds to global $5\sigma$
-on the specified grid. Here $Z=\Phi^{-1}(1-p)$, where $\Phi$ is the
-standard normal cumulative distribution. An independent background simulation gives a
-probability of $(2.866\pm0.005)\times10^{-7}$ at this threshold.
+Neighbouring mass hypotheses share diphoton bins and events in overlapping counting windows. To sample the rare background tail, we generate experiments conditional on a crossing at one randomly chosen mass and weight each by the inverse number of masses at which it crosses. At the median discovery exposure, a local $5.87\sigma$ excess corresponds to global $5\sigma$ on the specified grid. Here $Z=\Phi^{-1}(1-p)$, where $\Phi$ is the standard normal cumulative distribution. An independent background simulation gives a probability of $(2.866\pm0.005)\times10^{-7}$ at this threshold.
 
-\subsection{Expected discovery reach}\label{sec:discovery-reach}
+\subsection{Expected discovery reach and model sensitivities}\label{sec:discovery-reach}
 
-We generate experiments with a Standard Model Higgs boson of mass 125~GeV
-and determine the fraction that cross the discovery threshold at each
-integrated luminosity. Table~\ref{tab:discovery-reach} gives the exposures
-at which this fraction reaches 50\% and 90\%. Adding four leptons to the two
-photon categories reduces the median global discovery exposure by 48\%.
-The large signal-to-background ratio in the four-lepton window
-(table~\ref{tab:mass-window-yields}) gives even a few candidates
-substantial weight in the combination. Figure~\ref{fig:three-channel-local-p}
-shows how the categories contribute across the scan.
+We generate experiments with a Standard Model Higgs boson of mass 125~GeV and determine the fraction that cross the discovery threshold at each integrated luminosity. Table~\ref{tab:discovery-reach} gives the exposures at which this fraction reaches 50\% and 90\%. Adding four leptons to the two photon categories reduces the median global discovery exposure by 48\%. The large signal-to-background ratio in the four-lepton window (Table~\ref{tab:mass-window-yields}) gives even a few candidates substantial weight in the combination. Figure~\ref{fig:three-channel-local-p} shows how the categories contribute across the scan.
 
 \begin{table}[htbp]
-  \centering
-  \small
-  \begin{tabular}{lrrrr}
-    \hline
+  \caption{Expected integrated luminosity and running time for one 40~TeV SSC experiment, with central backgrounds and a 125~GeV signal. Each probability refers to a test at the stated exposure. The conversion to months assumes 10~fb$^{-1}$ per year from the start of data taking.}\label{tab:discovery-reach}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
     & \multicolumn{2}{c}{50\% probability} & \multicolumn{2}{c}{90\% probability}\\
     Search and discovery criterion & fb$^{-1}$ & months & fb$^{-1}$ & months\\
-    \hline
+    \midrule
     Two diphoton categories, global $5\sigma$ & 4.44 & 5.33 & 7.48 & 8.98\\
     All three categories, global $5\sigma$ & 2.30 & 2.77 & 3.86 & 4.64\\
     All three categories, local $5\sigma$ at 125~GeV & 1.70 & 2.04 & 3.00 & 3.60\\
-    \hline
+    \botrule
   \end{tabular}
-  \caption{Expected integrated luminosity and running time for one 40~TeV
-    SSC experiment, with central backgrounds and a 125~GeV signal. Each
-    probability refers to a test at the stated exposure. The conversion to
-    months assumes 10~fb$^{-1}$ per year from the start of data taking.}
-  \label{tab:discovery-reach}
 \end{table}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.91\linewidth]{figures/three-channel-local-p.pdf}
-  \caption{Median local background $p$-value at each tested mass for a
-    125~GeV Higgs signal at 2.30~fb$^{-1}$. Each category is shown over
-    its search range. The lower horizontal line gives the local threshold
-    for global $5\sigma$ in the combination. At this exposure 47.2\% of
-    experiments pass that threshold at exactly 125~GeV. Allowing the excess
-    to occur at any tested mass raises the discovery probability to 50\%.}
+  \caption{Median local background $p$-value at each tested mass for a 125~GeV Higgs signal at 2.30~fb$^{-1}$. Each category is shown over its search range. The lower horizontal line gives the local threshold for global $5\sigma$ in the combination. At this exposure 47.2\% of experiments pass that threshold at exactly 125~GeV. Allowing the excess to occur at any tested mass raises the discovery probability to 50\%.}
   \label{fig:three-channel-local-p}
 \end{figure}
 
-Independent sets of 60\,000 simulated experiments at the two global
-three-category exposures yield discovery fractions of
-$(49.81\pm0.20)\%$ and $(90.04\pm0.12)\%$, respectively. These
-uncertainties describe the statistical precision of the check.
-The four-lepton heavy-flavour background also changes the projected reach.
-Its joint 95\% simulation upper bound raises the total background in the
-125~GeV window from 0.126 to 0.671~fb and supplies no measured mass
-spectrum. A conservative calculation assigns each of the 161 mass hypotheses
-a local false-positive probability of $2.87\times10^{-7}/161$ and counts
-discovery at the true mass alone. Provided each local test has the specified
-false-positive probability, 3.32~fb$^{-1}$ (3.99 months) is then sufficient
-for 50\% discovery probability and 5.36~fb$^{-1}$ (6.43 months) for 90\%.
+Independent sets of 60\,000 simulated experiments at the two global three-category exposures yield discovery fractions of $(49.81\pm0.20)\%$ and $(90.04\pm0.12)\%$, respectively. These uncertainties describe the statistical precision of the check.
 
-The central projections fix the Standard Model signal rates and the
-assumed detector efficiencies. The numerical errors on the validation tests
-quantify sampling precision under this model. Theory, detector response and
-luminosity delivery would introduce additional uncertainties in an operating experiment.
+Table~\ref{tab:sensitivity-variations} summarizes how the projected reach changes under the principal background and signal-normalization variations evaluated in our framework. Replacing our simulated lepton-tagged $ee\gamma$ rate---or the entire tagged continuum---with GEM's 1993 value shifts the three-channel global median by at most 0.04~fb$^{-1}$ (0.06~design months). By contrast, raising the four-lepton heavy-flavour background from its central value of zero to the joint 95\% simulation upper bound (raising the total background in the 125~GeV window from 0.126 to 0.671~fb, with no measured mass shape) has a substantial effect: a conservative Bonferroni calculation assigning each of the 161 mass hypotheses a local false-positive probability of $2.87\times10^{-7}/161$ and evaluating discovery at the true mass gives sufficient exposures of 3.32~fb$^{-1}$ (3.99~months) at 50\% probability and 5.36~fb$^{-1}$ (6.43~months) at 90\%. On the signal side, reverting from the iHixs N$^3$LO gluon-fusion normalization (226.82~pb) to the native POWHEG MiNNLO$_{\rm PS}$ rate (213.77~pb) in the fixed-mass untagged-$\gamma\gamma$ plus $4\ell$ combination shifts the local $5\sigma$ median from 1.83 to 1.95~fb$^{-1}$ (and from 3.61 to 4.16~fb$^{-1}$ in untagged $\gamma\gamma$ alone). Other modeling assumptions---including fixed SM couplings and efficiencies, independent dijet misidentification, and the omission of overlaid pileup events and pointing smearing---remain fixed external inputs whose full experimental systematics would be determined in situ.
 
-The accompanying \href{https://github.com/apapaefs/HiggsSSC/tree/356d12c27a629b125fea04674299d20dd0192105/discovery/mass_scan/gem_range/three_channel}{analysis release} supplies the binned inputs, calibration code and independent checks.
+\begin{table}[htbp]
+  \caption{Sensitivity of the 40~TeV discovery reach to background and signal-normalization variations. Upper rows give the global three-channel reach across the 161-mass grid; the heavy-flavour bound row uses a conservative union bound evaluated at 125~GeV. Lower rows show the fixed-mass local $5\sigma$ check comparing iHixs N$^3$LO and native MiNNLO$_{\rm PS}$ gluon-fusion rates without the lepton-tagged category.}\label{tab:sensitivity-variations}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{50\% probability} & \multicolumn{2}{c}{90\% probability}\\
+    Model variation & fb$^{-1}$ & months & fb$^{-1}$ & months\\
+    \midrule
+    Nominal three-channel global $5\sigma$ & 2.30 & 2.77 & 3.86 & 4.64 \\
+    Tagged $ee\gamma$ scaled to GEM (0.526~fb total tag bkg.) & 2.28 & 2.74 & 3.83 & 4.59 \\
+    Full GEM tagged background (0.408~fb total tag bkg.) & 2.26 & 2.71 & 3.78 & 4.54 \\
+    Four-lepton heavy-flavour 95\% bound (0.671~fb, sufficient) & 3.32 & 3.99 & 5.36 & 6.43 \\
+    \midrule
+    Fixed-mass $\gamma\gamma + 4\ell$, local $5\sigma$ (iHixs 226.82~pb) & 1.83 & 2.20 & 3.26 & 3.91 \\
+    Fixed-mass $\gamma\gamma + 4\ell$, local $5\sigma$ (MiNNLO$_{\rm PS}$ 213.77~pb) & 1.95 & 2.35 & --- & --- \\
+    \botrule
+  \end{tabular}
+\end{table}
+
+\subsection{Comparison with the 1993 GEM study}\label{sec:gem-comparison}
+
+It is instructive to compare our modern 40~TeV projection with the original June 1993 GEM Higgs study~\cite{Mrenna:1993zz}. Digitizing Figure~1 of Ref.~\cite{Mrenna:1993zz} at $m_H = 125$~GeV yields an estimated $5\sigma$ discovery exposure of approximately 2.7~fb$^{-1}$ (3.2~design months) under GEM's default bottom-quark mass choice, and 1.5~fb$^{-1}$ (1.8~months) under its alternative running bottom-quark mass. At its nearest tabulated mass points, GEM Table~18 quoted inclusive diphoton significances at 10~fb$^{-1}$ of $7.8\sigma$ at 120~GeV and $9.0\sigma$ at 140~GeV, corresponding via $10\times(5/Z)^2$ to approximate local $5\sigma$ thresholds of 4.11 and 3.09~fb$^{-1}$, while its four-lepton benchmarks began only at 140~GeV ($11\sigma$ at 10~fb$^{-1}$).
+
+Although our headline three-channel global median of 2.30~fb$^{-1}$ falls squarely between GEM's two 1993 curves, that apparent agreement masks three distinct physical and statistical shifts that act in opposite directions:
+\begin{enumerate}
+\item \emph{Modern higher-order signal rates:} Holding GEM's own inclusive diphoton selection ($|\cos\theta^*|<0.7$, 0.85~GeV mass resolution) and background (756.5~fb in $123.3<m_{\gamma\gamma}<126.7$~GeV) fixed, updating only the 125~GeV signal cross section from GEM's interpolated 68.8~fb to 147.0~fb (combining our N$^3$LO gluon fusion, NLO VBF, and NNLO $b\bar{b}H$ production rates) reduces the fixed-mass local $5\sigma$ threshold from 4.00~fb$^{-1}$ to 0.88~fb$^{-1}$ under GEM's counting formula, or 0.93~fb$^{-1}$ (1.12~design months) using an exact Poisson median.
+\item \emph{Inclusive diphoton continuum and sideband calibration:} Moving from GEM's selection to our full inclusive simulation—which omits the $|\cos\theta^*|<0.7$ angular cut, employs NLO prompt/$\gamma+\text{jet}$ and minimum-bias dijet double-fake backgrounds, and calibrates finite-Monte Carlo sideband uncertainties—raises our fixed-mass inclusive diphoton reach to 3.61~fb$^{-1}$ (3.01~fb$^{-1}$ without finite-MC calibration) and our 80--160~GeV global reach to 5.27~fb$^{-1}$.
+\item \emph{Global trials penalty versus low-mass four leptons:} Accounting for the look-elsewhere effect across 161 mass hypotheses requires a $5.87\sigma$ local excess for global $5\sigma$, nearly doubling the required photon exposure relative to a fixed-mass test; conversely, extending the four-lepton channel down to 125~GeV recovers this factor and lowers the combined global median from 4.44 to 2.30~fb$^{-1}$.
+\end{enumerate}
+In the lepton-tagged diphoton category, our simulated 125~GeV window background of $0.746\pm0.039$~fb is 1.83 times GEM's interpolated 0.408~fb, driven mainly by $ee\gamma$ electron-to-photon fakes ($0.257\pm0.026$~fb versus 0.037~fb). Dedicated cross-checks show that substituting historical $Z\gamma$ matrix elements, EHLQ1 parton distributions, and a 3\% tracker-veto rate accounts for $(56\pm3)\%$ of this gap, while the remainder points to GEM's unquoted conditional shower-shape efficiency for tracker-faking electrons; nonetheless, Table~\ref{tab:sensitivity-variations} confirms that this discrepancy shifts the combined three-channel discovery reach by only 0.02~fb$^{-1}$ (0.03~design months).
+
+The accompanying \href{https://github.com/apapaefs/HiggsSSC/tree/main/discovery/mass_scan/gem_range/three_channel}{analysis release} supplies the binned inputs, calibration code, and independent checks.

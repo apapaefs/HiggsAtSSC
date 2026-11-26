@@ -1,29 +1,11 @@
 \subsection{Selected kinematic distributions}\label{sec:observables}
 
-The transverse momentum of the softer photon tests the requirement that
-both photons pass the 20~GeV threshold. The vector sum of their transverse
-momenta measures the recoil of the pair. Even two energetic photons can give
-small \(p_T^{\gamma\gamma}\) if their transverse momenta balance. The
-lepton-tagged search requires \(p_T^{\gamma\gamma}>40\)~GeV in addition to
-an isolated lepton. In four-lepton events, the mass of the second lepton
-pair probes the off-shell \(Z\) in the signal. The smallest \(\Delta R\) among
-the six lepton pairs measures how close two leptons lie in the detector,
-irrespective of how we pair them into \(Z\) candidates.
-Figure~\ref{fig:selected-observables} collects these distributions before
-the final Higgs mass selection.
+The transverse momentum of the softer photon tests the requirement that both photons pass the 20~GeV threshold. The vector sum of their transverse momenta measures the recoil of the pair. Even two energetic photons can give small \(p_T^{\gamma\gamma}\) if their transverse momenta balance. The lepton-tagged search requires \(p_T^{\gamma\gamma}>40\)~GeV in addition to an isolated lepton. In four-lepton events, the mass of the second lepton pair probes the off-shell \(Z\) in the signal. The smallest \(\Delta R\) among the six lepton pairs measures how close two leptons lie in the detector, irrespective of how we pair them into \(Z\) candidates. Figure~\ref{fig:selected-observables} collects these distributions before the final Higgs mass selection.
 
-% Each file may be supplied independently. See figures/observables/README.md
-% for the student sample, selection stage, histogram and normalization.
-\newcommand{\observablepanel}[3]{%
+\newcommand{\observablepanel}[2]{%
   \begin{minipage}[t]{.48\linewidth}
     \centering
-    \begin{minipage}[c][.185\textheight][c]{\linewidth}
-      \centering
-      \IfFileExists{figures/observables/#1.pdf}
-        {\includegraphics[width=\linewidth,height=.185\textheight,keepaspectratio]{figures/observables/#1.pdf}}
-        {\fbox{\parbox[c][.172\textheight][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
-          \centering\small\textit{Student plot}\\[.4em]#3}}}
-    \end{minipage}\par\smallskip
+    \includegraphics[width=\linewidth]{figures/observables/#1.pdf}\par\smallskip
     {\small #2\par}
   \end{minipage}%
 }
@@ -31,19 +13,12 @@ the final Higgs mass selection.
 \begin{figure}[htbp]
   \centering
   \observablepanel{diphoton-subleading-pt}{(a) Softer photon, \(p_T^{\gamma_2}\)}
-    {Mark the photon threshold at 20~GeV.}\hfill
+  \hfill
   \observablepanel{diphoton-pair-pt}{(b) Diphoton recoil, \(p_T^{\gamma\gamma}\)}
-    {Mark the tagged-category threshold\\at 40~GeV.}
   \par\medskip
   \observablepanel{fourlepton-z2-mass}{(c) Second dilepton pair, \(m_{Z_2}\)}
-    {Use the pair left after choosing \(Z_1\).}\hfill
+  \hfill
   \observablepanel{fourlepton-min-dr}{(d) Closest lepton pair, \(\min\Delta R_{\ell\ell}\)}
-    {Take the minimum over all six lepton pairs.}
-  \caption{Kinematic distributions for one 40~TeV SSC experiment at
-    2.30~fb$^{-1}$. The top panels use inclusive photon pairs before lepton
-    tagging, with the gluon-fusion signal and the five simulated diphoton
-    backgrounds. The bottom panels combine the \(4e\), \(4\mu\) and
-    \(2e2\mu\) fiducial samples before the classifier requirement and the
-    Higgs mass window, including the continuum and heavy-flavour samples.}
+  \caption{Kinematic distributions for one 40~TeV SSC experiment at 2.30~fb$^{-1}$. The top panels use inclusive photon pairs before lepton tagging on a logarithmic vertical scale, with the stacked five-component diphoton background, the signal-plus-background sum (solid line), and the standalone gluon-fusion signal (dashed line) to display its shape; vertical lines mark the 20~GeV single-photon threshold in (a) and the 40~GeV lepton-tag pair threshold in (b). The bottom panels combine the \(4e\), \(4\mu\) and \(2e2\mu\) fiducial samples before the classifier requirement and the Higgs mass window, including the continuum and heavy-flavour samples (which contribute zero selected events), with a vertical line marking $m_{Z_2}>12$~GeV in (c).}
   \label{fig:selected-observables}
 \end{figure}
