@@ -1,5 +1,6 @@
 % Compile from this directory with latexmk -pdf main.tex.
 % Regenerate the spectra with python3 figures/make_spectra.py /path/to/HiggsSSC.
+% Add --refit to recompute the two-channel global discovery thresholds.
 % Regenerate the observable panels with python3 figures/observables/make_observables.py.
 % Regenerate the mock calendar and daily data with python3 figures/make_timeline.py.
 \documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
@@ -12,6 +13,8 @@
 \usepackage{flafter}
 \usepackage{xcolor}
 \usepackage[T1]{fontenc}
+
+\input{sections/historical-numbers}
 
 \raggedbottom
 
@@ -27,7 +30,7 @@
 
 \affil[1]{\orgdiv{Department of Physics}, \orgname{Kennesaw State University}, \orgaddress{\street{830 Polytechnic Lane}, \city{Marietta}, \postcode{30060}, \state{GA}, \country{USA}}}
 
-\abstract{We investigate a counterfactual in which the U.S.\ Superconducting Super Collider (SSC) was completed and operated as a 40~TeV proton--proton collider, focusing on the discovery of a 125~GeV Standard Model Higgs boson by a single experiment modeled on the GEM detector design. Using modern higher-order event generation, parton-shower matching, and sideband-calibrated statistical inference, we combine untagged diphoton (80--160~GeV), lepton-tagged diphoton (80--140~GeV), and four-lepton ($4e$, $4\mu$, $2e2\mu$ over 110--135~GeV) candidates in a global mass scan. We verify our four-lepton production and particle-level selection against 13~TeV CMS fiducial acceptance measurements. At 40~TeV with central background estimates, one experiment reaches a 50\% probability of global $5\sigma$ discovery at 2.30~fb$^{-1}$ and a 90\% probability at 3.86~fb$^{-1}$, corresponding to 2.77 and 4.64~months at the assumed design delivery of 10~fb$^{-1}$ per year. Adding the four-lepton channel reduces the median global discovery exposure by 48\% relative to the two diphoton categories alone, while placing the four-lepton heavy-flavour background at its 95\% finite-sample upper bound yields sufficient exposures of 3.32 and 5.36~fb$^{-1}$. We compare these results with the original 1993 GEM projections and map the required exposures onto illustrative commissioning calendars, placing a median-sensitivity announcement in late 2004 or 2005 alongside a counterfactual 220~GeV LEP upgrade in 2000--2002.}
+\abstract{When could one experiment at the Superconducting Super Collider have discovered a 125~GeV Standard Model Higgs boson? We use modern production and decay rates at 40~TeV and the detector performance and event selections proposed by GEM. We search 80--160~GeV in inclusive diphotons and 110--160~GeV in four leptons, extending the original four-lepton search below 140~GeV. \HistScope{} With the nominal sideband shape and four-lepton backgrounds, the combined search reaches global $5\sigma$ with 50\% probability at \HistMedian~fb$^{-1}$ and with 90\% probability at \HistNinety~fb$^{-1}$. These exposures correspond to \HistMedianMonths{} and \HistNinetyMonths{} months at design luminosity. A test that allows the measured photon-shape variations and constrains heavy flavour with finite control samples gives sufficient exposures of \HFMedian{} and \HFNinety~fb$^{-1}$ at the same probabilities. We compare the analysis with the GEM and SDC projections, pre-discovery LHC studies and Run~1 measurements, and translate the results into illustrative SSC calendars.}
 
 \keywords{Superconducting Super Collider, Higgs boson, Counterfactual phenomenology, Hadron colliders, Diphoton, Four-lepton}
 
@@ -35,51 +38,42 @@
 
 \section{Introduction}\label{sec:intro}
 
-Collider experiments have played a central role in establishing the structure of the Standard Model (SM) of particle physics. At CERN, the Large Hadron Collider (LHC)---operating primarily at proton--proton centre-of-mass energies of 7, 8, 13, and 13.6~TeV---achieved the discovery of the Higgs boson at a mass near 125~GeV in July 2012 through the ATLAS and CMS collaborations~\cite{ATLAS:2012yve,CMS:2012qbp}. That milestone confirmed the mechanism of electroweak symmetry breaking (EWSB) and completed the particle content of the minimal Standard Model. Prior to the LHC era, the highest-energy hadron collider in operation was the Fermilab Tevatron in the United States, where the CDF and D0 experiments discovered the top quark in 1995~\cite{D0:1995jca,CDF:1995wbb}.
+In July 2012 the ATLAS and CMS collaborations announced the discovery of a boson with a mass near 125~GeV~\cite{ATLAS:2012yve,CMS:2012qbp}. Two decades earlier, the United States had begun building a proton--proton collider with a design centre-of-mass energy of 40~TeV. Had it been completed, the Superconducting Super Collider (SSC) would have given the SDC and GEM experiments the opportunity to search for the Higgs boson well before the LHC. What would that search have looked like for the mass that nature chose?
 
-Before its cancellation in 1993, however, the United States had begun constructing an even more ambitious facility: the Superconducting Super Collider (SSC) near Waxahachie, Texas~\cite{Glashow:1985SSC,Warren:1991SSC}. Recommended as the highest priority of the U.S.\ high-energy physics community in 1983, approved by the federal government in 1987, and sited in Texas in 1988, the SSC was designed to collide two 20~TeV proton beams at $\sqrt{s}=40$~TeV inside a tunnel approximately 87~km (54~miles) in circumference, with a design integrated luminosity of 10~fb$^{-1}$ per operating year~\cite{Warren:1991SSC,Elioff:1992SSC}. Two major general-purpose detectors, SDC and GEM, were planned to exploit this energy reach. In October 1993, following cost escalations, schedule extensions, and shifting political support---with roughly 20\% of the civil construction and 23.7~km (14.7~miles) of tunnel completed---Congress terminated funding for the SSC~\cite{GAO:1993SSC}.
+The SSC was proposed as a priority for US high-energy physics in 1983, approved in 1987 and sited near Waxahachie, Texas, in 1988~\cite{Glashow:1985SSC,Warren:1991SSC}. Its two 20~TeV beams were to circulate in a tunnel some 87~km in circumference, with a design integrated luminosity of 10~fb\(^{-1}\) per operating year~\cite{Warren:1991SSC,Elioff:1992SSC}. When Congress terminated funding in October 1993, some 23.7~km of tunnel had been excavated and roughly 20\% of the civil construction was complete~\cite{GAO:1993SSC}. The Tevatron subsequently discovered the top quark in 1995~\cite{D0:1995jca,CDF:1995wbb}. The SSC design reports nevertheless provide a detailed account of how a Higgs search might have been carried out at the higher energy.
 
-Rather than revisiting the political or managerial history of that cancellation, this work asks a quantitative physics and historical question: \emph{had the SSC been completed and operated at 40~TeV, how quickly could a single experiment have discovered the 125~GeV Standard Model Higgs boson, and how would modern theoretical predictions and statistical methods modify the 1993 SSC forecasts?} Using the GEM Technical Design Report~\cite{GEM:1993TDR} and the 1993 GEM Higgs study~\cite{Mrenna:1993zz} as our detector baseline, we re-evaluate the flagship low-mass search channels---inclusive untagged $H\to\gamma\gamma$, lepton-tagged $H\to\gamma\gamma$, and $H\to ZZ^*\to 4\ell$---with modern higher-order matrix elements, parton-shower matching, sideband-calibrated continuum modelling, and calibrated global look-elsewhere statistics.
+In the present article we take the detector performance envisaged by GEM~\cite{GEM:1993TDR,Mrenna:1993zz} and revisit two decay modes, \(H\to\gamma\gamma\) and \(H\to ZZ^*\to4\ell\), with \(\ell=e,\mu\). Here one must distinguish the mass used to generate the signal from the information available to the experiment. We simulate a Higgs boson at 125~GeV and allow the experiment to search over a range of masses. We ask how often a signal of this strength would have produced a globally significant excess at a given luminosity, and what that luminosity might have meant in years of SSC operation.
 
-The article is organized as follows. Section~\ref{sec:mechanism} briefly reviews the Higgs couplings and decay signatures relevant at 40~TeV. Section~\ref{sec:pheno} describes our simulated signal and background samples together with a 13~TeV LHC validation of the four-lepton pipeline. Section~\ref{sec:searches} details the GEM-based detector parameterization, object reconstruction, candidate selections, and background estimates. Section~\ref{sec:spectra} presents the expected mass spectra at the median global discovery exposure. Section~\ref{sec:analysis} derives the combined global discovery reach, tests its sensitivity to background and normalization assumptions, and compares directly with the 1993 GEM projections. Section~\ref{sec:discussion} translates the required integrated luminosities into illustrative SSC and upgraded-LEP announcement calendars and discusses the broader historical context and outlook for Higgs-property measurements, before Section~\ref{sec:conclusions} summarizes our findings.
+We introduce the two decay signatures in Section~\ref{sec:mechanism} and the simulated samples in Section~\ref{sec:pheno}. Sections~\ref{sec:searches} and~\ref{sec:historical} describe the detector response, historical event selections and comparisons with GEM, SDC and the LHC. We derive the discovery reach in Section~\ref{sec:analysis}. Section~\ref{sec:discussion} considers possible SSC running schedules and an energy upgrade at LEP. Appendix~\ref{sec:modern-reference} gives the modern classifier analysis as a reference.
 
 \section{The Higgs mechanism and collider signatures}\label{sec:mechanism}
 
-In the Standard Model, electroweak symmetry breaking is driven by a complex scalar doublet whose neutral component acquires a vacuum expectation value $v \simeq 246$~GeV. Expanding about this vacuum yields a single physical neutral scalar, the Higgs boson $H$, whose tree-level couplings to fermions and massive gauge bosons are fixed by their masses: $g_{Hf\bar{f}} = m_f / v$ and $g_{HVV} = 2 m_V^2 / v$ ($V = W^\pm, Z$). Although its mass $m_H$ is a free parameter of the theory, once $m_H \simeq 125$~GeV is specified all SM production cross sections and decay branching fractions follow from perturbation theory.
+In the Standard Model (SM) the Higgs doublet acquires a vacuum expectation value \(v\simeq246\)~GeV. The coupling of its neutral scalar excitation \(H\) to a fermion is \(m_f/v\), and its coupling to two massive vector bosons is proportional to \(2m_V^2/v\), where \(V=W,Z\). There is no tree-level coupling of \(H\) to two gluons. Nevertheless, at a hadron collider a top-quark loop gives rise to the largest Higgs production rate. At the SSC, producing a central 125~GeV Higgs probes parton momentum fractions of order \(m_H/\sqrt{s}\simeq 0.003\). We obtain a gluon-fusion cross section of 227~pb, nearly five times the corresponding 13~TeV rate.
 
-At a hadron collider, the dominant Higgs production mechanism is gluon--gluon fusion ($gg\to H$), which proceeds primarily through a top-quark loop. Raising the proton--proton centre-of-mass energy from the 7--13.6~TeV LHC regime to $\sqrt{s}=40$~TeV probes smaller parton momentum fractions $x \sim m_H/\sqrt{s} \approx 3\times 10^{-3}$, where the gluon parton distribution rises steeply. Consequently, the inclusive gluon-fusion cross section increases to $\sigma(gg\to H) \simeq 227$~pb at 40~TeV---nearly five times larger than at 13~TeV---while electroweak vector-boson fusion (VBF), associated vector-boson production ($WH$ and $ZH$), and top-pair associated production ($t\bar{t}H$) provide smaller but kinematically distinct handles.
+The natural width of a 125~GeV SM Higgs boson is only about 4~MeV. In both channels considered here the width of the observed peak is therefore set by the detector. The two decays nevertheless pose quite different experimental problems. The decay to two photons proceeds through loops of charged particles, principally \(W\) bosons and top quarks. Its branching fraction is about \(2.27\times10^{-3}\). The challenge is to find the small peak above a continuum that can be measured on either side in \(m_{\gamma\gamma}\).
 
-At $m_H = 125$~GeV, the total Higgs decay width is narrow ($\Gamma_H \simeq 4.1$~MeV), and hadronic decays such as $H\to b\bar{b}$ are overwhelmed by QCD multijet backgrounds in inclusive searches. Discovery therefore relies on rare decays with clean electromagnetic or leptonic final states whose invariant mass can be reconstructed sharply:
-\begin{itemize}
-\item \emph{Diphotons ($H\to\gamma\gamma$):} Mediated by $W$-boson and heavy-quark loops, this decay has a small branching fraction ($\mathcal{B} \simeq 2.27\times 10^{-3}$) but yields a narrow mass peak of order 1~GeV over a large, smoothly falling continuum. Requiring an additional isolated electron or muon from $WH$ or $t\bar{t}H$ defines a high-purity lepton-tagged diphoton category.
-\item \emph{Four charged leptons ($H\to ZZ^*\to 4\ell$, $\ell = e,\mu$):} Since $m_H < 2m_Z$, at least one intermediate $Z$ boson must be off shell, giving a total branching fraction into $4e$, $4\mu$, and $2e2\mu$ of $\mathcal{B} \simeq 1.251\times 10^{-4}$ and a softer subleading dilepton invariant-mass spectrum ($m_{Z_2}$) below the $Z$ pole. Despite its low rate, the four-lepton channel provides the highest signal-to-background ratio and anchors the mass-peak sensitivity.
-\end{itemize}
+For \(H\to ZZ^*\to4\ell\) the branching fraction to electrons and muons is smaller still, about \(1.25\times10^{-4}\). Since \(m_H<2m_Z\), at least one of the two vector bosons is off shell. The lower-mass dilepton pair can consequently give a lepton close to the reconstruction threshold. The rate for producing four isolated leptons with a mass near 125~GeV is also small. A few well-reconstructed events in this channel can thus make an appreciable contribution to discovery.
 
 \section{Simulated samples and validation}\label{sec:pheno}
 \input{sections/samples}
 
 \section{Event reconstruction, selection, and backgrounds}\label{sec:detector}
 \label{sec:searches}
-We reconstruct two Higgs decay modes and divide the diphoton sample according to the presence of an isolated lepton. This gives three search categories with different signal yields and background compositions.
 \subsection{Reconstructing a narrow resonance}\label{sec:signalvsbkg}
 
 The observable common to the searches is the invariant mass of the Higgs decay products. For two photons with transverse momenta $p_{T1}$ and $p_{T2}$, pseudorapidity difference $\Delta\eta$ and azimuthal separation $\Delta\phi$,
 \begin{equation}
  m_{\gamma\gamma}^2=2p_{T1}p_{T2}\big[\cosh(\Delta\eta)-\cos(\Delta\phi)\big].
 \end{equation}
-For four leptons we add the four measured momenta and take the invariant mass of their sum. A 125~GeV Higgs produces a peak in either distribution. Direct production of the same particles gives a continuum under the peak. Finite detector resolution spreads the peak over several mass bins. The bins on either side help determine how much continuum to expect underneath it.
+For four leptons we add the four measured momenta and take the invariant mass of their sum. A 125~GeV Higgs produces a peak in either distribution. Direct production of the same particles gives a continuum under the peak. Finite detector resolution spreads the peak over several mass bins. In the diphoton channel we use the bins on either side of the peak to estimate the continuum underneath it.
 
-\input{sections/selection}
+\input{sections/gem-detector}
 
 \FloatBarrier
-\input{sections/observables}
-\FloatBarrier
-\section{Expected mass spectra}\label{sec:spectra}
-\input{sections/spectra}
-
+\input{sections/historical-selection}
 \FloatBarrier
 \section{Discovery sensitivity and comparison with GEM}\label{sec:analysis}
-With a known background expectation $B$, Poisson counting gives a standard deviation $\sqrt{B}$. When $B$ is large and the signal yield $S$ is small compared with $B$, $S/\sqrt{B}$ estimates the significance of a counting experiment. In the untagged category the shape of the peak and the uncertainty in the continuum both carry information. In four leptons, a change of one event can appreciably alter the background probability. The combination accounts for these differences.
+With a known background expectation $B$, Poisson counting gives a standard deviation $\sqrt{B}$. When $B$ is large and the signal yield $S$ is small compared with $B$, $S/\sqrt{B}$ estimates the significance of a counting experiment. In the diphoton channel the shape of the peak and the uncertainty in the continuum both carry information. In four leptons, a change of one event can appreciably alter the background probability. The combination accounts for these differences.
 
 \input{sections/inference}
 \FloatBarrier
@@ -94,7 +88,25 @@ With a known background expectation $B$, Poisson counting gives a standard devia
 
 \section{Conclusions}\label{sec:conclusions}
 
-For one 40~TeV SSC experiment searching over an unknown Higgs mass in the specified ranges, our three-channel combination of untagged diphotons, lepton-tagged diphotons, and four leptons reaches a 50\% probability of global $5\sigma$ discovery at 2.30~fb$^{-1}$ and a 90\% probability at 3.86~fb$^{-1}$ for a 125~GeV Standard Model Higgs boson. At the assumed design delivery of 10~fb$^{-1}$ per year, these exposures correspond to 2.77 and 4.64~months of full-rate running. Extending the four-lepton search down to 125~GeV---a regime omitted from GEM's original four-lepton tables---plays a decisive role, reducing the median global discovery luminosity by 48\% relative to the two photon categories alone. The four-lepton heavy-flavour rate and the pace of accelerator commissioning remain the largest levers on the projected sensitivity: setting the heavy-flavour background to its 95\% simulation upper bound gives sufficient exposures of 3.32 and 5.36~fb$^{-1}$, while a realistic commissioning ramp starting in 2003 places a public announcement of a median-sensitivity sample in late 2004 or late 2005, overlapping or following a counterfactual 220~GeV LEP upgrade in 2000--2002.
+We have studied a 125~GeV Higgs at a 40~TeV proton collider, allowing a single experiment to search for the mass with two of the signatures proposed at the SSC. With nominal GEM-era selections and modern Higgs rates, the combined median exposure is \HistMedian~fb$^{-1}$, or \HistMedianMonths{} months at design luminosity. Reaching a 90\% discovery probability requires \HistNinety~fb$^{-1}$. The often useful figure of 2.38~fb$^{-1}$ belongs to the separate modern classifier analysis. Its selection and four-lepton scan range differ from the historical search.
+
+The achievable precision depends on what the experiment could learn about background from its data. The photon sidebands fix the normalization well near 125~GeV, while the vicinity of the $Z$ mass tests the shape across the wider search. Heavy-flavour processes have very few four-lepton candidates passing the isolation cuts. Allowing both effects together gives sufficient exposures of \HFMedian{} and \HFNinety~fb$^{-1}$ at 50\% and 90\% power. Under the additional electron-fake hypothesis of Section~\ref{sec:historical-inference}, these become \InstrumentalMedian{} and \InstrumentalNinety~fb$^{-1}$. The surviving historical documentation cannot determine the material-conversion and jet-to-muon probabilities with comparable precision. For that reason a single year of discovery cannot describe all the detector and accelerator scenarios.
+
+\FloatBarrier
+\begin{appendices}
+\section{Modern classifier reference analysis}\label{sec:modern-reference}
+We repeat the search with a more inclusive photon selection and a multivariate four-lepton classifier. We give its selections, sample composition and statistical model explicitly because each differs from the historical projection.
+
+\input{sections/selection}
+\FloatBarrier
+\input{sections/observables}
+\FloatBarrier
+\subsection{Mass spectra at the reference exposure}\label{sec:spectra}
+\input{sections/spectra}
+\FloatBarrier
+\input{sections/classifier-inference}
+\FloatBarrier
+\end{appendices}
 
 \backmatter
 
@@ -109,9 +121,9 @@ We acknowledge support by the National Science Foundation under Grant No.\ PHY~2
 \item \textbf{Conflict of interest/Competing interests:} The authors declare that they have no competing interests.
 \item \textbf{Ethics approval and consent to participate:} Not applicable.
 \item \textbf{Consent for publication:} Not applicable.
-\item \textbf{Data availability:} The binned mass spectra, covariance matrices, event tables, and statistical scripts needed to reproduce all numerical discovery results and figures are publicly available at \url{https://github.com/apapaefs/HiggsSSC} (with SHA-256 input verification).
-\item \textbf{Code availability:} All simulation workflows, detector-response routines, and likelihood-scan scripts are available in the public repository \url{https://github.com/apapaefs/HiggsSSC}.
-\item \textbf{Author contribution:} A.P.\ conceived the study, supervised the simulation and statistical framework, and edited the manuscript; T.P.\ and M.P.\ contributed to the Monte Carlo event generation, observable studies, and analysis validation. All authors read and approved the final manuscript.
+\item \textbf{Data availability:} The event samples and binned analysis inputs are described in \url{https://github.com/apapaefs/HiggsSSC}. The selected-observable histograms and the numerical mass-scan results accompany the manuscript source.
+\item \textbf{Code availability:} The simulation and detector-response code is available at \url{https://github.com/apapaefs/HiggsSSC}. The two-channel mass scan and the scripts used to produce the figures accompany the manuscript source.
+\item \textbf{Author contribution:} A.P.\ conceived the study, supervised the simulation and statistical framework, and edited the manuscript. T.P.\ and M.P.\ contributed to the Monte Carlo event generation, observable studies, and analysis validation. All authors read and approved the final manuscript.
 \end{itemize}
 
 \bibliography{biblio}

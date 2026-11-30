@@ -1,5 +1,6 @@
 """Generate the four observable panels in Fig. 1 from student-histograms.zip."""
 import csv
+import json
 from pathlib import Path
 import zipfile
 
@@ -12,7 +13,9 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ZIP_PATH = HERE / "student-histograms.zip"
-LUMINOSITY_FB_INV = 2.3048893626198237
+SCAN_RESULT = json.loads((HERE.parent / "inclusive-four.json").read_text())
+LUMINOSITY_FB_INV = next(row["luminosity_fb_inverse"] for row in SCAN_RESULT["crossings"]
+                         if row["target_power"] == 0.5)
 FACTOR = 1000.0 * LUMINOSITY_FB_INV
 
 SIGNAL_COLOR = "#a52a31"
@@ -73,7 +76,7 @@ def _load_diphoton(zf, csv_name):
     return edges_ref, parsed
 
 
-def _plot_diphoton_panel(edges, parsed, *, xlabel, vline_x, vline_label, out_name):
+def _plot_diphoton_panel(edges, parsed, *, xlabel, out_name, vline_x=None, vline_label=None):
     fig, ax = plt.subplots(figsize=(5.0, 3.65), layout="constrained")
     _style_axes(ax, log_y=True)
 
@@ -94,25 +97,26 @@ def _plot_diphoton_panel(edges, parsed, *, xlabel, vline_x, vline_label, out_nam
         sig, edges, baseline=None, color=SIGNAL_COLOR, lw=1.6, ls="--", label=r"ggF signal ($H\to\gamma\gamma$)"
     )
 
-    ax.axvline(vline_x, color=BACKGROUND_COLOR, lw=1.1, ls=(0, (4, 3)))
     ax.set_yscale("log")
     ax.set_xlim(0.0, 300.0)
     ax.set_ylim(0.1, 2.0e7)
     ax.xaxis.set_major_locator(MultipleLocator(50))
-    ax.text(
-        vline_x + 5.0,
-        2.5e6,
-        vline_label,
-        color=BACKGROUND_COLOR,
-        fontsize=8.8,
-        va="top",
-        ha="left",
-        bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.2),
-    )
+    if vline_x is not None:
+        ax.axvline(vline_x, color=BACKGROUND_COLOR, lw=1.1, ls=(0, (4, 3)))
+        ax.text(
+            vline_x + 5.0,
+            2.5e6,
+            vline_label,
+            color=BACKGROUND_COLOR,
+            fontsize=8.8,
+            va="top",
+            ha="left",
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.82, pad=1.2),
+        )
 
     ax.set_xlabel(xlabel, fontsize=10)
     ax.set_ylabel("Expected events / 25 GeV", fontsize=10)
-    ax.set_title("SSC projection (40 TeV, 2.30 fb$^{-1}$)", loc="right", fontsize=9.5, pad=6)
+    ax.set_title(f"SSC projection (40 TeV, {LUMINOSITY_FB_INV:.2f} fb$^{{-1}}$)", loc="right", fontsize=9.5, pad=6)
     ax.legend(
         handles=[total_line, sig_line, *handles],
         loc="upper right",
@@ -198,7 +202,7 @@ def _plot_fourlepton_panel(edges, arrays, *, xlim, major_tick, xlabel, ylabel, v
 
     ax.set_xlabel(xlabel, fontsize=10)
     ax.set_ylabel(ylabel, fontsize=10)
-    ax.set_title("SSC projection (40 TeV, 2.30 fb$^{-1}$)", loc="right", fontsize=9.5, pad=6)
+    ax.set_title(f"SSC projection (40 TeV, {LUMINOSITY_FB_INV:.2f} fb$^{{-1}}$)", loc="right", fontsize=9.5, pad=6)
     ax.legend(
         handles=[p_tot, p_qq, p_gg, p_hf],
         loc="upper right",
@@ -227,8 +231,6 @@ def main():
             edges_ptgg,
             parsed_ptgg,
             xlabel=r"$p_T^{\gamma\gamma}$ [GeV]",
-            vline_x=40.0,
-            vline_label=r"Tag threshold $p_T^{\gamma\gamma} > 40$ GeV",
             out_name="diphoton-pair-pt",
         )
 
@@ -256,15 +258,11 @@ def main():
             out_name="fourlepton-min-dr",
         )
 
-    assert np.isclose(sig_pt2, 389.4, atol=0.5), sig_pt2
-    assert np.isclose(sig_ptgg, 389.4, atol=0.5), sig_ptgg
-    assert np.isclose(bkg_pt2, 824672.0, rtol=1e-3), bkg_pt2
-    assert np.isclose(bkg_ptgg, 824672.0, rtol=1e-3), bkg_ptgg
-    assert np.isclose(sig_mz2, 5.286, atol=0.01), sig_mz2
-    assert np.isclose(qq_mz2, 11.357, atol=0.01), qq_mz2
-    assert np.isclose(gg_mz2, 0.431, atol=0.01), gg_mz2
-    assert hf_mz2 == 0.0 and hf_dr == 0.0
-    assert np.isclose(sig_dr, 5.286, atol=0.01), sig_dr
+    # Cross sections summed over the regular bins of the released histograms, in fb.
+    diphoton_rates = np.array([sig_pt2, sig_ptgg, bkg_pt2, bkg_ptgg]) / LUMINOSITY_FB_INV
+    np.testing.assert_allclose(diphoton_rates, [168.92636, 168.92636, 357792.53, 357792.27], rtol=1e-6)
+    fourlepton_rates = np.array([sig_mz2, sig_dr, qq_mz2, gg_mz2, hf_mz2, hf_dr]) / LUMINOSITY_FB_INV
+    np.testing.assert_allclose(fourlepton_rates, [2.293221, 2.293221, 4.927436, .1871192, 0., 0.], rtol=1e-6)
     print(f"Diphoton totals: signal={sig_pt2:.2f}, background={bkg_pt2:.1f}")
     print(f"Four-lepton totals: signal={sig_mz2:.3f}, qq={qq_mz2:.3f}, gg={gg_mz2:.3f}, hf={hf_mz2:.1f}")
 

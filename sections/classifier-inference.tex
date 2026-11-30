@@ -1,0 +1,50 @@
+\subsection{Modern classifier comparison}\label{sec:stat-procedure}
+
+For this comparison we use the classifier and its restricted four-lepton interval. We assume a Standard Model Higgs boson of mass 125~GeV in the simulated data and search for a resonance in steps of 0.5~GeV. The inclusive diphoton search covers 80--160~GeV, the range studied by GEM. We include the four-lepton channel for masses between 110 and 135~GeV, where its entire 10~GeV counting window lies inside the classifier preselection. Outside this interval the diphoton data alone determine the significance.
+
+At each trial mass $m$ we translate the simulated diphoton peak to $m$ and scale its width using GEM's mass-dependent resolution. We form a weighted sum of the diphoton bin counts which gives greatest weight to fluctuations resembling the peak, allowing for a smooth variation of the continuum. We approximate this sum by a Gaussian variable. We fix its response at 125~GeV with the sideband likelihood of Section~\ref{sec:backgrounds}, including the uncertainty in a signal-shaped background and the correlations between bins due to the finite simulated samples.
+
+In the four-lepton channel we count the events in a window about each trial mass. For expected signal and background yields $s$ and $b$, observing $n$ events contributes
+\begin{equation}
+  n\ln(1+s/b)-s
+\end{equation}
+to the log likelihood ratio of signal plus background to background alone. For example, at 125~GeV we have $s/b=13.3$ (Table~\ref{tab:mass-window-yields}), so each additional four-lepton candidate increases this log likelihood ratio by $\ln(1+13.3)\simeq2.66$. We combine this contribution with the diphoton log likelihood ratio, treating the two decay channels as independent. Summing over the possible four-lepton counts and integrating the Gaussian diphoton distribution gives the local background probability $p_{\rm loc}(m)$~\cite{Cowan:2010js}.
+
+An excess anywhere on the mass grid could have prompted a discovery claim. If $u$ is the smallest local $p$-value in an experiment, the corresponding global probability is~\cite{Gross:2010qma}
+\begin{equation}
+  p_{\rm glob}(u) =
+    {\rm Pr}_{b}\!\left[\min_m p_{\rm loc}(m) \leq u\right].
+  \label{eq:ssc-global-p}
+\end{equation}
+Nearby hypotheses share diphoton bins and events in overlapping four-lepton windows. We account for these correlations by generating background experiments conditional on crossing the threshold at a randomly chosen mass. We weight each experiment inversely by the number of masses at which it crosses. At the median discovery luminosity a local significance of $5.87\sigma$ corresponds to a global significance of $5\sigma$ across the 161 trial masses. An independent background sample gives $(2.878\pm0.005)\times10^{-7}$ for the probability of a crossing at this threshold.
+
+\subsection{Expected discovery reach}\label{sec:discovery-reach}
+
+Table~\ref{tab:discovery-reach} gives the luminosity at which a specified fraction of experiments containing a 125~GeV Higgs boson would reach $5\sigma$. For a mass fixed in advance, the two channels together reach a median significance of $5\sigma$ at 1.75~fb$^{-1}$. Allowing the experiment to search for the mass increases the requirement to 2.38~fb$^{-1}$. The inclusive diphoton search alone requires 4.80~fb$^{-1}$ for the same global discovery probability. Thus the relatively few four-lepton candidates in Table~\ref{tab:mass-window-yields} reduce the median luminosity by about one half.
+
+\begin{table}[htbp]
+  \caption{Integrated luminosity for a 125~GeV Higgs boson in one 40~TeV experiment with the central background estimates. The probabilities refer to a single test at the specified exposure. The running times assume 10~fb$^{-1}$ per year.}\label{tab:discovery-reach}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{50\% probability} & \multicolumn{2}{c}{90\% probability}\\
+    Search and discovery criterion & fb$^{-1}$ & months & fb$^{-1}$ & months\\
+    \midrule
+    Inclusive $\gamma\gamma$, global $5\sigma$ & 4.80 & 5.77 & 8.24 & 9.89\\
+    Inclusive $\gamma\gamma+4\ell$, global $5\sigma$ & 2.38 & 2.86 & 4.01 & 4.82\\
+    Inclusive $\gamma\gamma+4\ell$, local $5\sigma$ at 125~GeV & 1.75 & 2.10 & 3.11 & 3.73\\
+    \botrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=.91\linewidth]{figures/two-channel-local-p.pdf}
+  \caption{Median local background probability as a function of the tested mass in experiments containing a 125~GeV Higgs boson at 2.38~fb$^{-1}$. The channels are combined wherever both contribute. In 47.3\% of experiments the excess at 125~GeV itself passes the global discovery threshold. Including crossings elsewhere on the grid raises the discovery probability to 50\%.}
+  \label{fig:two-channel-local-p}
+\end{figure}
+
+Figure~\ref{fig:two-channel-local-p} shows the expected local probabilities across the mass scan. For the combined search the numerical uncertainties on the 50\% and 90\% luminosities from the simulated-experiment statistics are approximately 0.004 and 0.006~fb$^{-1}$, respectively. A larger uncertainty arises from the physics of the four-lepton background. The heavy-flavour control samples constrain the rate in the 125~GeV window and provide no mass distribution for a scan (Section~\ref{sec:backgrounds}).
+
+We can still ask what luminosity would suffice if the heavy-flavour contribution took its 95\% upper bound. Assigning each of the 161 masses a local false-positive probability of $\Phi(-5)/161$ bounds the probability of at least one false discovery by $\Phi(-5)$, provided that the local probabilities are correctly calibrated. A signal crossing this threshold at 125~GeV is then sufficient for discovery. With the central four-lepton background, this prescription gives 2.49 and 4.13~fb$^{-1}$ for 50\% and 90\% probability. Raising the total background from 0.126 to 0.671~fb in the 125~GeV window gives 3.49 and 5.66~fb$^{-1}$ under the same prescription. These are sufficient exposures based on the integrated background bound.
+
+We can isolate the effect of the gluon-fusion normalization in a simpler test at a fixed mass of 125~GeV. Including only gluon fusion in the diphoton signal, the median luminosity for a diphoton discovery rises from 3.01 to 3.61~fb$^{-1}$ when we propagate the finite-simulation uncertainty from the sideband fit. With this uncertainty included, replacing the iHixs rate of 226.82~pb by the native MiNNLO$_{\rm PS}$ rate of 213.77~pb raises the requirement to 4.16~fb$^{-1}$. With the four-lepton prediction held fixed, the corresponding two-channel medians in this test are 1.83 and 1.95~fb$^{-1}$. The central result in Table~\ref{tab:discovery-reach} also includes the $WH$ and $t\bar tH$ diphoton signals.

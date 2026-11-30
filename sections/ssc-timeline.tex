@@ -1,85 +1,32 @@
-\subsection{A mock SSC running and announcement calendar}\label{sec:ssc-calendar}
+\subsection{When might the SSC have announced a discovery?}\label{sec:ssc-calendar}
 
-The 2.77 design months in Table~\ref{tab:discovery-reach} assume a
-machine already operating at its design rate. To assign a calendar year we
-need a start date, a luminosity history and time to review the result.
-The SSC Laboratory's 1991 schedule placed beams in the experiments in
-September 1999~\cite[table~1.1]{Warren:1991SSC}. In May 1993 the US General
-Accounting Office reported that revised Department of Energy funding guidance
-assumed completion at the end of calendar 2002~\cite[p.~7, footnote~6]{GAO:1993SSC}.
-We therefore take \textbf{2003 as the first full physics season} in our
-main example. The conversion from project completion to physics running
-is an assumption. We assign no luminosity to commissioning and assume
-20~TeV beams and a working detector from the start of the first season.
+The \HistMedianMonths{} months in Table~\ref{tab:historical-reach} correspond to an experiment collecting data at the design rate from its first day. To put a year on the discovery we must also make assumptions about when the accelerator would have started, how quickly the luminosity would have risen and when the experiment could have presented its results. The SSC Laboratory's 1991 schedule envisaged beams in the experiments in September 1999~\cite[Table~1.1]{Warren:1991SSC}. By May 1993 the revised Department of Energy funding guidance assumed completion at the end of 2002~\cite[p.~7, footnote~6]{GAO:1993SSC}. We take 2003 as the first full physics season of our example, with 20~TeV beams and an operational detector. We assign no physics data to the commissioning period.
 
-\paragraph{Constructing a luminosity history.}
-We use just one LHC experiment. CMS published the luminosity recorded in
-the proton--proton runs it certified for physics in 2010, 2011 and
-2012~\cite{CMSLumi2010,CMSLumi2011,CMSLumi2012}. Summing the certified
-luminosity sections gives 0.0350, 5.053 and 19.720~fb$^{-1}$, respectively.
-We transfer the month and day of each entry to the corresponding SSC
-season, preserving the winter shutdowns and interruptions within a run.
-We multiply every daily total by $10/19.720=0.5071$ so that the third
-season supplies 10~fb$^{-1}$ usable for analysis. This gives 0.018, 2.562
-and 10.000~fb$^{-1}$ in 2003, 2004 and 2005. Only the running profile comes
-from CMS. The signal and background rates in every season are those of our
-40~TeV calculation.
+\paragraph{Luminosity accumulation.}
+For one possible history we follow the early operation of the LHC. CMS recorded 0.0350, 5.053 and 19.720~fb$^{-1}$ in the proton--proton runs certified for physics in 2010, 2011 and 2012, respectively~\cite{CMSLumi2010,CMSLumi2011,CMSLumi2012}. We transfer the daily integrated luminosities, including interruptions and winter shutdowns, to the corresponding days of the three SSC seasons. Multiplying each by $10/19.720$ gives 0.018, 2.562 and 10.000~fb$^{-1}$ of usable data in 2003, 2004 and 2005. We use the 40~TeV signal and background rates throughout.
 
-The SSC Laboratory's own operations plan provides a slower alternative.
-It anticipated reaching 1\% of design \emph{instantaneous} luminosity by the
-end of the first year, then increasing roughly tenfold each year to design
-in year three~\cite[sec.~1, fig.~1-2]{Elioff:1992SSC}. To turn those
-endpoints into seasonal integrals, we assume a linear rise between
-successive endpoints, starting at zero, and $10^7$ effective seconds per
-season. The average of the initial and final rates then gives seasonal
-totals of 0.05, 0.55 and 5.50~fb$^{-1}$. For the calendar we distribute
-each total over the days of its season in proportion to the certified CMS
-luminosity. Both histories in figure~\ref{fig:ssc-calendar} are constructed
-scenarios for a single experiment.
+For a second history we use the SSC Laboratory's own operations plan. The projected instantaneous luminosity reached 1\% of design by the end of the first year and increased roughly tenfold each year thereafter, reaching design in year three~\cite[Sec.~1, Fig.~1-2]{Elioff:1992SSC}. Starting from zero, we interpolate linearly between the year-end values and assume $10^7$ effective seconds of operation per season. The resulting integrated luminosities are 0.05, 0.55 and 5.50~fb$^{-1}$. Within each season we distribute that total in proportion to the CMS daily luminosities. Figure~\ref{fig:ssc-calendar} compares the resulting histories.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=.94\linewidth]{figures/ssc-mock-luminosity.pdf}
-  \caption{Mock cumulative luminosity available for analysis at one SSC
-    experiment, assuming a first full season in 2003. Each dot marks the
-    first day on which sufficient data have accumulated for the indicated
-    probability of global $5\sigma$ in the three-channel analysis.
-    The horizontal thresholds use the central background model.}
+  \includegraphics[width=.94\linewidth]{figures/historical-calendar.pdf}
+  \caption{Cumulative integrated luminosity available to one SSC experiment in two illustrative running scenarios beginning in 2003. The horizontal lines denote the exposures at which the combined $\gamma\gamma$ and $4\ell$ search reaches 50\% and 90\% probability of global $5\sigma$. The dots mark the first day on which the corresponding data are available.}
   \label{fig:ssc-calendar}
 \end{figure}
 
-\paragraph{From data collection to an announcement.}
-At the LHC the experiments presented a Higgs search update on
-13 December 2011. Data taking for their summer 2012 presentations closed
-on 18 June and the discovery seminar took place on 4 July,
-16 days later~\cite{CERN:Dec2011,CERN:June2012,CERN:July2012}.
-In our mock calendar the experiment freezes the analysis sample when it
-has collected the chosen exposure. It can report at the next 4 July or
-13 December seminar at least 16 days later. These dates represent
-prearranged opportunities for public presentations. For each row of
-table~\ref{tab:ssc-calendar} we consider a single test at the specified
-exposure. A discovery announcement requires that this sample actually
-satisfy the global $5\sigma$ criterion.
+\paragraph{From data to an announcement.}
+The LHC experiments presented an update on their Higgs searches on 13 December 2011. They took data for the 2012 discovery seminar until 18 June and presented the result on 4 July, 16 days later~\cite{CERN:Dec2011,CERN:June2012,CERN:July2012}. In our example the SSC experiment closes its data sample at the target exposure. We allow at least 16 days for analysis and review, and take the next 4 July or 13 December as a possible seminar date. Each row in Table~\ref{tab:ssc-calendar} refers to a single test on that sample. An announcement would still require the observed excess to pass global $5\sigma$.
 
 \begin{table}[htbp]
-\caption{Illustrative reporting dates under the two luminosity histories.
-The exact days specify the mock schedule. The probabilities describe
-fluctuations of the signal and background at fixed exposure.}\label{tab:ssc-calendar}
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Luminosity history & Discovery probability & Exposure available & Public seminar \\
-\midrule
-Scaled CMS profile & 50\% (2.30~fb$^{-1}$) & 16 Oct 2004 & 13 Dec 2004 \\
-                   & 90\% (3.86~fb$^{-1}$) & 26 May 2005 & 4 Jul 2005 \\
-Slower SSC start   & 50\% (2.30~fb$^{-1}$) & 15 Jul 2005 & 13 Dec 2005 \\
-                   & 90\% (3.86~fb$^{-1}$) & 7 Sep 2005 & 13 Dec 2005 \\
-\botrule
-\end{tabular}
+\caption{Illustrative dates for collecting and reporting a discovery sample. The dates refer to the assumed calendar and the probabilities to repetitions of the experiment at the specified luminosity.}\label{tab:ssc-calendar}
+\input{sections/historical-calendar-rows}
 \end{table}
 
-On the scaled CMS profile, \textbf{December 2004} is the first public
-opportunity for a sample with a median discovery reach, followed by
-\textbf{July 2005} for a sample with 90\% discovery probability.
-The slower rise moves both opportunities to \textbf{December 2005}.
-Adopting the earlier construction schedule and taking 2000 as the first
-full physics season moves every result three years earlier.
+Table~\ref{tab:ssc-calendar} fixes the sample size in advance. An experiment that tested the accumulated data at each seminar had several opportunities to cross the threshold through a background fluctuation. For this second question we consider eight July and December opportunities in 2003--2006 and bound the overall false-positive probability across both mass and date. Each simulated experiment adds independent Poisson increments to its earlier data, so successive examinations are correlated. Beyond 2005 we assume 10~fb$^{-1}$ per year distributed in proportion to the final simulated season.
+
+Figure~\ref{fig:ssc-look-calendar} gives lower bounds on the probability of a discovery by each opportunity, counting crossings at the true Higgs mass. With the photon-transfer and heavy-flavour uncertainties and the stated electron-fake model, the first opportunities reaching 50\% and 90\% are \OccLHCMedian{} and \OccLHCNinety{} for the LHC-like ramp. The slower SSC ramp gives \OccSSCMedian{} and \OccSSCNinety{}. These dates assume the first full season in 2003. Choosing 2000 as the first season, as in the earlier construction schedule, moves each illustrative year three years earlier.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.92\linewidth]{figures/historical-scheduled-announcements.pdf}
+\caption{Probability of having accumulated a discovery by a scheduled July or December seminar. The error bars describe finite simulated-experiment statistics. The 2006 season uses an additional year at design luminosity.}\label{fig:ssc-look-calendar}
+\end{figure}

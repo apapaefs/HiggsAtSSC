@@ -2,6 +2,7 @@
 import argparse
 import calendar
 import csv
+import json
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from decimal import Decimal
@@ -16,9 +17,6 @@ import matplotlib.pyplot as plt
 HERE = Path(__file__).resolve().parent
 CMS_YEARS = (2010, 2011, 2012)
 DESIGN_YEAR = 10.0  # usable fb^-1 per mature season
-# Central fixed-exposure crossings in the analysis release, commit 356d12c,
-# discovery/mass_scan/gem_range/three_channel/nominal.json.
-TARGETS = ((0.50, 2.3048893626198237), (0.90, 3.864771093992127))
 
 
 def read_cern_files(directory):
@@ -78,9 +76,9 @@ def calculate(daily, first_year):
     return rows
 
 
-def milestones(rows, column):
+def milestones(rows, column, targets):
     marks = []
-    for probability, threshold in TARGETS:
+    for probability, threshold in targets:
         freeze = next(row[0] for row in rows if row[column] >= threshold)
         ready = freeze + timedelta(days=16)
         seminar = next(d for year in (ready.year, ready.year + 1)
@@ -89,16 +87,16 @@ def milestones(rows, column):
     return marks
 
 
-def save_figure(rows, output):
+def save_figure(rows, targets, output):
     days = [row[0] for row in rows]
     fig, ax = plt.subplots(figsize=(7.65, 3.9), layout="constrained")
     for col, label, color in ((4, "CMS running profile, scaled to the SSC", "#1f5b82"),
                               (6, "Slower SSC start", "#a04b35")):
         ax.step(days, [row[col] for row in rows], where="post", lw=2, color=color, label=label)
-        for _, _, day, _ in milestones(rows, col):
+        for _, _, day, _ in milestones(rows, col, targets):
             # Mark the end of the first recorded day above the target.
             ax.plot(day, next(row[col] for row in rows if row[0] == day), "o", color=color, ms=5)
-    for power, threshold in TARGETS:
+    for power, threshold in targets:
         ax.axhline(threshold, color="#626970", lw=.95, ls="--", zorder=0)
         ax.annotate(f"{power:.0%} discovery probability", (days[8], threshold),
                     xytext=(0, 3), textcoords="offset points", fontsize=8, color="#353d42")
@@ -118,8 +116,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--first-year", type=int, default=2003)
     parser.add_argument("--output", type=Path, default=HERE)
+    parser.add_argument("--reach", type=Path, default=HERE / "inclusive-four.json",
+                        help="Combined diphoton and four-lepton discovery exposures")
     parser.add_argument("--cms-files", type=Path, help="Cross-check the bundled daily series against the five original CERN CSV files")
     args = parser.parse_args()
+    crossings = json.loads(args.reach.read_text())["crossings"]
+    targets = [(row["target_power"], row["luminosity_fb_inverse"]) for row in crossings]
     daily = read_daily(HERE / "cms-run1-daily.csv")
     if args.cms_files and read_cern_files(args.cms_files) != daily:
         raise ValueError("Raw CMS luminosity sections disagree with the bundled daily values")
@@ -131,9 +133,9 @@ def main():
                          "cms_scaled_cumulative_fb_inv", "slower_ssc_daily_fb_inv", "slower_ssc_cumulative_fb_inv"])
         for day, season, *luminosities in rows:
             writer.writerow([day, season, *(f"{value:.12f}" for value in luminosities)])
-    save_figure(rows, args.output)
+    save_figure(rows, targets, args.output)
     for col, label in ((4, "CMS-scaled"), (6, "Slower SSC")):
-        for power, threshold, freeze, seminar in milestones(rows, col):
+        for power, threshold, freeze, seminar in milestones(rows, col, targets):
             print(f"{label}, {power:.0%}, {threshold:.3f} fb^-1: data {freeze}, seminar {seminar}")
 
 

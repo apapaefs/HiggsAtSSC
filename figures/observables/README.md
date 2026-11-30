@@ -1,6 +1,6 @@
 # Student figures for the SSC Higgs analysis
 
-Tyler and Manoli can make all four panels from the four binned CSV files in [student-histograms.zip](student-histograms.zip). Extract the archive in a working directory. Save each finished plot as a single-panel PDF in this folder using the filename below. Recompile with `latexmk -pdf main.tex` from the manuscript root. Each PDF replaces its own frame in the draft.
+The four panels use the binned CSV files in [student-histograms.zip](student-histograms.zip). Run `python3 figures/observables/make_observables.py` from the manuscript root to rebuild the PDFs, then run `latexmk -pdf main.tex`. Tyler and Manoli can edit the plotting script or supply a single-panel PDF with the corresponding filename.
 
 | Panel | Input CSV | Observable | PDF to add |
 | --- | --- | --- | --- |
@@ -11,9 +11,9 @@ Tyler and Manoli can make all four panels from the four binned CSV files in [stu
 
 ## What to plot
 
-Use expected events per bin in one experiment at 40 TeV. Multiply each bin cross section in pb by `1000 × 2.304889` to obtain events at the luminosity used for the final mass spectra. Stack the backgrounds and draw the physical signal over the stack as an S+B line. Label the vertical axis “Expected events / bin”. Use the same colour for a given process in both panels of a decay mode.
+Use expected events per bin in one experiment at 40 TeV. Multiply each bin cross section in pb by `1000 × 2.383602` to obtain events at the luminosity used for the final mass spectra. Stack the backgrounds and draw the physical signal over the stack as an S+B line. Label the vertical axis “Expected events / bin”. Use the same colour for a given process in both panels of a decay mode.
 
-- **Diphotons.** The two CSVs already require two photon candidates. Use `x_center ± bin_width/2` for the edges and `scaled_bin_value` for the bin cross section. The included exports use `display_scale = 1`. The `cross_section_pb` column here gives the whole sample cross section and repeats in every bin. Include the ggF signal and all five backgrounds (prompt diphotons, the gluon box, photon + jet, double-fake dijets and dielectrons). Mark 20 GeV in (a) and 40 GeV in (b). The latter is a reference line for the tagged selection. These inclusive histograms precede lepton tagging and contain only ggF signal. They have no Higgs mass window. The finer-binned discovery mass fit uses additional simulation and includes associated Higgs production.
+- **Diphotons.** The two CSVs already require two photon candidates. Use `x_center ± bin_width/2` for the edges and `scaled_bin_value` for the bin cross section. The included exports use `display_scale = 1`. The `cross_section_pb` column here gives the whole sample cross section and repeats in every bin. Include the ggF signal and all five backgrounds (prompt diphotons, the gluon box, photon + jet, double-fake dijets and dielectrons). Mark the softer-photon threshold of 20 GeV in (a). The inclusive selection accepts all values of the pair recoil in (b). These two histograms illustrate the ggF signal before the Higgs mass window. The finer-binned discovery mass fit uses additional simulation and includes associated Higgs production.
 - **Four leptons.** Select rows with `profile == "ssc"`, `region == "selected"`, `channel == "inclusive"` and `bin_type == "regular"`. Use `low` and `high` as the edges. Here `cross_section_pb` *is* the per-bin cross section. The inclusive rows combine all three reconstructed flavours. Sum the seven signal production modes and include both continuum processes and all three heavy-flavour samples. The three heavy-flavour samples have zero selected entries in these exports. State that in the caption or legend. Their integrated upper bound cannot supply a differential shape. These panels precede both the classifier cut and the Higgs mass window.
 
 ## Reproduce the inputs

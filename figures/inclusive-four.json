@@ -1,0 +1,58 @@
+{
+  "true_mass_gev": 125.0,
+  "step_gev": 0.5,
+  "inclusive_range_gev": [
+    80,
+    160
+  ],
+  "fourlepton_range_gev": [
+    110,
+    135
+  ],
+  "inclusive_signal": "ggF, WH and ttH",
+  "fourlepton_background": "central qq+gg",
+  "fourlepton_upper_background_fb": 0.6712671044239029,
+  "design_fb_inverse_per_year": 10.0,
+  "toys": 40000,
+  "seed": 841125,
+  "crossings": [
+    {
+      "target_power": 0.5,
+      "luminosity_fb_inverse": 2.383601713217445,
+      "design_months": 2.860322055860934,
+      "exposure_mc_se_from_power": 0.004423691178625951,
+      "power": 0.5000207069818936,
+      "power_mc_se": 0.0016570494044845722,
+      "local_z_for_global_five": 5.865251511499628,
+      "effective_trials": 127.84035534722223,
+      "trials_mc_se": 0.20905442212475606,
+      "independent_global_p": 2.8776260164854014e-07,
+      "independent_global_p_mc_se": 4.669110781749578e-10,
+      "true_mass_power_toys": 0.47598097416757573,
+      "true_mass_power_mc_se": 0.0016220207756797512,
+      "true_mass_power_analytic": 0.4734513111441681,
+      "fixed_125_local_luminosity_fb_inverse": 1.7519659713695632,
+      "bonferroni_sufficient_fb_inverse": 2.4892025133848588,
+      "heavy_flavour_upper_bonferroni_sufficient_fb_inverse": 3.48671576621165
+    },
+    {
+      "target_power": 0.9,
+      "luminosity_fb_inverse": 4.0135664765618815,
+      "design_months": 4.816279771874258,
+      "exposure_mc_se_from_power": 0.006455285095964527,
+      "power": 0.899744421123369,
+      "power_mc_se": 0.0008260045340457105,
+      "local_z_for_global_five": 5.867074585975385,
+      "effective_trials": 129.252985,
+      "trials_mc_se": 0.20574579558398015,
+      "independent_global_p": 2.860236692740244e-07,
+      "independent_global_p_mc_se": 4.5740220289391445e-10,
+      "true_mass_power_toys": 0.8905523841703529,
+      "true_mass_power_mc_se": 0.0008511947613641205,
+      "true_mass_power_analytic": 0.8906797230956519,
+      "fixed_125_local_luminosity_fb_inverse": 3.1050605493610552,
+      "bonferroni_sufficient_fb_inverse": 4.134226469263748,
+      "heavy_flavour_upper_bonferroni_sufficient_fb_inverse": 5.662556072690524
+    }
+  ]
+}

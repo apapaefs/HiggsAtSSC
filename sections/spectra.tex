@@ -1,83 +1,63 @@
-Table~\ref{tab:mass-window-yields} gives the expected signal and background
-in each category at 2.30~fb$^{-1}$, the median global discovery exposure
-determined in Section~\ref{sec:discovery-reach}. The untagged diphoton
-channel has the largest signal yield, but the Higgs contributes only about
-two events per hundred background events in the peak region. The four-lepton
-selection gives the highest signal purity. The mass spectra below show the
-mean yields across repeated experiments at this luminosity.
+We now consider the invariant-mass distributions that one SSC experiment would
+expect for a Higgs boson of mass 125~GeV. We choose an integrated luminosity
+of 2.38~fb$^{-1}$, for which half of the simulated experiments reach global
+$5\sigma$ in the combined search (Section~\ref{sec:discovery-reach}).
+Table~\ref{tab:mass-window-yields} gives the expected yields in a common
+10~GeV window around the Higgs mass. In diphotons the Higgs peak sits on a
+continuum about fifty times larger than the signal in this window. In four
+leptons, about four Higgs events are expected over a background of 0.30 events.
 
 \begin{table}[htbp]
-  \caption{Expected event counts for a 125~GeV Higgs boson in one SSC
-    experiment at 2.30~fb$^{-1}$. The windows refer to the reconstructed
-    diphoton or four-lepton mass. The untagged background is the
-    sideband-calibrated prediction integrated over the peak region.
-    The tagged and four-lepton entries give the signal and central background
-    counts used in the 125~GeV test, with the final classifier requirement
-    applied in the four-lepton channel.}\label{tab:mass-window-yields}
-  \begin{tabular}{@{}lcrrr@{}}
+  \caption{Expected yields in the 120--130~GeV reconstructed-mass window at 2.38~fb$^{-1}$. For diphotons we integrate
+    the calibrated continuum over the ten mass bins. For four leptons we apply
+    the classifier requirement and use the central background estimate.}\label{tab:mass-window-yields}
+  \centering
+  \begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
     \toprule
-    Category & Mass window [GeV] & Signal $S$ & Background $B$ & $S/B$\\
+    Channel & Signal $S$ & Background $B$ & $S/B$\\
     \midrule
-    Untagged $\gamma\gamma$ & 120--130 & 401.4 & 21\,083 & 0.019\\
-    Lepton-tagged $\gamma\gamma$ & 123.3--126.7 & 1.63 & 1.72 & 0.95\\
-    Four leptons & 120--130 & 3.85 & 0.29 & 13.3\\
+    Inclusive $\gamma\gamma$ & 417.4 & 21\,803 & 0.019\\
+    Four leptons & 3.98 & 0.30 & 13.3\\
     \botrule
-  \end{tabular}
+  \end{tabular*}
 \end{table}
 
-\paragraph{Untagged diphotons.}
-The untagged search uses the shape across the 1~GeV mass bins. Subtracting
-the calibrated background makes the peak visible in the lower panel of
-Figure~\ref{fig:untagged-mass}. The fit uses the bins with their backgrounds
-included.
+\paragraph{Inclusive diphotons.}
+Figure~\ref{fig:inclusive-mass} shows the contribution of each simulated
+background and the continuum inferred from the mass sidebands. Subtracting
+the calibrated continuum makes the size and width of the expected Higgs peak
+visible in the lower panel. We use the full mass distribution in the fit.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=.83\linewidth]{figures/discovery-diphoton.pdf}
-  \caption{Expected untagged diphoton invariant-mass distribution in one SSC
-    experiment. The stacked histograms give the five simulated background
-    contributions. The lines show the calibrated background and the prediction
-    including a 125~GeV Higgs signal from gluon fusion and associated
-    production. The band in the lower panel gives the counting spread
-    $\pm\sqrt{B_i}$ around a fixed background mean in bin $i$. The uncertainty
-    from the finite background simulation enters the likelihood separately.}
-  \label{fig:untagged-mass}
-\end{figure}
-
-\paragraph{Lepton-tagged diphotons.}
-Requiring an additional lepton brings the signal and background to comparable
-rates in the tagged window. Figure~\ref{fig:tagged-mass} shows the selected
-mass spectrum and the probability of observing each integer count under the
-background-only and signal-plus-background hypotheses.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\linewidth]{figures/tagged-spectrum.pdf}
-  \caption{Expected lepton-tagged diphoton invariant mass (left) and
-    probability of observing a specified number of tagged candidates in the
-    125~GeV search window (right). The signal includes $WH$ and $t\bar tH$.
-    The stacked backgrounds group the charged-current, neutral-current and
-    top processes by their origin. The electron-fake component is shown
-    separately from the neutral-current process with two genuine photons.}
-  \label{fig:tagged-mass}
+  \caption{Expected diphoton invariant-mass distribution at the SSC. The
+    stacked histograms give the five simulated backgrounds. The lines give
+    the calibrated background and the prediction including $gg\to H$, $WH$
+    and $t\bar tH$ production with $H\to\gamma\gamma$. In the lower panel the
+    band indicates the counting fluctuation $\pm\sqrt{B_i}$ for a fixed
+    expected background $B_i$ in bin $i$. We propagate the finite size of the
+    simulated background samples in the likelihood.}
+  \label{fig:inclusive-mass}
 \end{figure}
 
 \paragraph{Four leptons.}
-A broader mass spectrum tests the event selection before the final classifier
-requirement. Figure~\ref{fig:fourlepton-mass} shows this spectrum alongside
-the window used in the 125~GeV test. The quark- and gluon-initiated
-continua were generated with $90<m_{4\ell}^{\rm hard}<180$~GeV, so migration
-at the edges of the wider spectrum depends on that generation cut.
+In Figure~\ref{fig:fourlepton-mass} we show the effect of the four-lepton
+selection on the expected mass spectrum. The wider distribution includes all
+fiducial candidates. We generated the quark- and gluon-initiated continua
+with $90<m_{4\ell}^{\rm hard}<180$~GeV, so migration at either edge of this
+distribution depends on the generation cut. The second panel shows the
+120--130~GeV counting window after the classifier requirement.
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=\linewidth]{figures/discovery-fourlepton.pdf}
-  \caption{Expected $4e$, $4\mu$ and $2e2\mu$ invariant mass after the
-    fiducial selection (left) and after the final classifier selection
-    in the 120--130~GeV window (right). Both panels use the physical signal
-    normalization. No simulated heavy-flavour candidates pass the final
-    selection. The right panel uses their central contribution of zero.
-    Section~\ref{sec:discovery-reach} gives the corresponding upper-bound
-    scenario.}
+  \caption{Expected four-lepton invariant mass for the combined $4e$, $4\mu$
+    and $2e2\mu$ final states after the fiducial selection (left) and in the
+    discovery window after the classifier selection (right). The Higgs
+    contribution uses the physical cross sections and branching fractions in
+    both panels. None of the simulated heavy-flavour candidates passes the
+    final selection. We examine the upper bound on this background in
+    Section~\ref{sec:discovery-reach}.}
   \label{fig:fourlepton-mass}
 \end{figure}
