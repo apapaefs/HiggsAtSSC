@@ -1,0 +1,95 @@
+\section{Validation of the signal and background models}\label{sec:channel-validation}
+
+\subsection{SSC design studies}\label{sec:ssc-design-checks}
+
+Figure~\ref{fig:historical-diphoton} shows the diphoton spectra and Fig.~\ref{fig:historical-sdc} gives the four-lepton yields and mass resolution. Table~\ref{tab:historical-checks} compares the simulation with the GEM diphoton and SDC four-lepton projections under the conditions of each study. For GEM we use PYTHIA~5.6, JETSET~7.3 and the EHLQ set~1 parton distributions, apply GEM's factor of 1.5 to the gluon-fusion signal and compare the cutflow before the final trigger efficiency~\cite{Mrenna:1993zz}. This factor applies only to the design-study comparison. At 120~GeV the inclusive signal rates agree within 1\%, while the accepted signal is 13\% below GEM and the direct continuum density is 23\% higher after the angular cut. Using GEM's counting prescription and published rates at 10~fb$^{-1}$ gives $7.71\sigma$ at 120~GeV and $8.83\sigma$ at 140~GeV, compared with GEM's $7.8\sigma$ and $9\sigma$. Substituting our signal and direct continuum, with GEM's jet background in both cases, gives $(6.27\pm0.11)\sigma$ and $(7.01\pm0.09)\sigma$.
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison at the original SSC masses. Diphoton signal rates are in fb, continuum densities in fb/GeV and core widths in GeV. Four-lepton entries are event counts in the SDC window at 10~fb\(^{-1}\). Uncertainties are statistical. The direct continuum calculation includes GEM's correction to account for higher-order processes. The jet contribution in the historical diphoton comparison uses GEM's table.}\label{tab:historical-checks}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+Quantity & \(m_H\) [GeV] & Published & This calculation \\
+\midrule
+Inclusive \(\gamma\gamma\) signal & 120 & 291 & \(292.1\pm1.0\) \\
+Signal after angular cut & 120 & 74 & \(64.49\pm0.72\) \\
+Signal core width & 120 & 0.84 & \(0.796\pm0.008\) \\
+Direct continuum after angular cut & 120 & 170 & \(209.1\pm6.8\) \\
+Total with GEM jet estimates & 120 & 250 & \(290.9\pm6.8\) \\
+Signal after angular cut & 140 & 66 & \(56.70\pm0.29\) \\
+Total with GEM jet estimates & 140 & 140 & \(166.0\pm3.7\) \\
+\midrule
+\(4\ell\) signal, ggF and VBF & 120 & \(\sim3.6\) & \(2.95\pm0.12\) \\
+\(4\ell\) signal, ggF and VBF & 130 & 18 & \(16.13\pm0.38\) \\
+\(4\ell\) background, continuum & 130 & --- & \(1.46\pm0.05\) \\
+\(4\ell\) background, total & 130 & 3.5 & \(1.75\pm0.16\) \\
+\botrule
+\end{tabular}
+\end{table}
+The diphoton simulation is sensitive to isolation noise and the measurement of the photon direction. At 120~GeV removing the additional cone-noise fluctuation raises the accepted signal from $64.49\pm0.72$ to $73.71\pm0.89$~fb, close to GEM's 74~fb. Independently varying the reconstructed direction broadens the central mass width from $0.796\pm0.008$ to $1.005\pm0.008$~GeV. The GEM report gives a width of 0.84~GeV. The joint response to conversions, vertex assignment and isolation is uncertain.
+
+For SDC we use its own acceptance cuts, lepton response and mass windows, with gluon fusion and vector-boson fusion as signal processes~\cite{SDC:1992Design}. At 130~GeV the accepted signal is about 10\% lower than SDC's and falls by a factor of 5.5 on going to 120~GeV (Table~\ref{tab:historical-checks}). The continuum, $Zb\bar b$, $t\bar t$ and $t\bar t Z$ samples together give half of SDC's background at 130~GeV. At 120~GeV they give $0.83\pm0.12$ events compared with approximately 1.75. This discrepancy motivates the test with twice the nominal low-mass four-lepton background. For GEM's four-lepton benchmark at 140~GeV, its rounded Table~22 inputs and flavour-dependent tail prescription give $10.97\sigma$, compared with the published $11\sigma$. This last comparison tests the counting prescription using the design yields.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.91\linewidth]{figures/historical-gem-diphoton.pdf}
+\caption{Expected diphoton mass spectra for the GEM comparison at 120 and 140~GeV and 10~fb$^{-1}$. The jet backgrounds are interpolated from the GEM design study.}\label{fig:historical-diphoton}
+\end{figure}
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.91\linewidth]{figures/historical-fourlepton.pdf}
+\caption{Four-lepton signal yields under the SDC assumptions (left) and the mass resolution under the GEM assumptions (right). Open symbols denote values from the SSC design studies.}\label{fig:historical-sdc}
+\end{figure}
+
+\subsection{Diphoton mass response and continuum shape}\label{sec:photon-checks}
+
+Separate gluon-fusion samples generated with PYTHIA~8 at eight masses test the variation of the signal width across the scan. In 48,000 simulated events the central 68\% half-widths are 0.65, 0.84 and 0.92~GeV at 80, 125 and 160~GeV. The corresponding PYTHIA~5 samples give 0.65, 0.81 and 0.97~GeV. Both calculations show the reduction in acceptance around the $Z$ mass. Within 10~GeV of $m_Z$ the dielectron background is $3.43\pm0.20$~fb with the tighter electron veto and $610\pm36$~fb with the looser veto applied to the same events.
+
+For the shower calculation of the prompt continuum and photon--jet background, the calorimeter isolation efficiency is measured relative to a jet veto in common shower samples. The ratios integrated over 70--170~GeV are 0.667 for direct diphotons and 0.821 for photon--jet events. We propagate the uncertainty in this efficiency and test its mass dependence. Jet misidentification also depends on correlations between the identification decisions for two jets, which the GEM single-jet efficiencies do not determine.
+
+For an independent prediction of the prompt background at 40~TeV we use DIPHOX with CTEQ6M parton distributions and BFG set~II photon fragmentation functions~\cite{Binoth:1999qq}. We apply the angular and fiducial requirements in Table~\ref{tab:historical-cuts} and limit the partonic transverse energy in a cone of radius 0.45 to 5~GeV. In $120<m_{\gamma\gamma}<130$~GeV the direct term including the gluon box, single fragmentation and double fragmentation contribute 3.164, 0.383 and 0.0076~pb, respectively. The separation of these terms depends on the factorization prescription. The sum is $3.554\pm0.054$~pb, where the uncertainty is due to numerical integration. Changing the upper integration limit in photon $p_T$ from 300 to 600~GeV shifts the sum by 0.7\%. Applying a detector efficiency of $0.595\pm0.026$ gives 2.116~pb, 17\% above the 1.811~pb in the prompt shower samples. We use the fixed-cone prediction as an alternative for the entire direct-plus-box contribution. Differences between calculations also include the parton distributions and the relation between partonic and calorimeter isolation.
+
+Figure~\ref{fig:historical-sidebands} shows the signal fitted to simulated background alone. The nominal continuum is an exponential with a quadratic polynomial in the exponent. A step allows for the change in photon identification near the $Z$ pole. The two event groups share the gluon-box sample, and its covariance enters the uncertainty on the fit. The dielectron and rare backgrounds are described by separate templates. At 125~GeV increasing the polynomial degree to three gives an absolute bias plus one standard error of 0.146 and 0.131 in the two independent tests. Using a jet veto to approximate photon isolation gives 0.211. Doubling the photon--jet background and quadrupling the dijet background, as in GEM's stress test, gives 0.336. The latter two variations exceed the 0.20 target. Near 85~GeV the fitted bias in the full nominal sample reaches 1.39 times the translated 125~GeV signal. At 85.5~GeV, constraining the identification step with the photon multiplicities in the sidebands and the simulated efficiencies reduces the maximum absolute bias plus one standard error in the independent samples from 1.50 to 1.12. We use the larger residual when testing the sensitivity across the scan.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.94\linewidth]{figures/historical-sidebands.pdf}
+\caption{Signal fitted to diphoton background alone across the mass scan, expressed in units of the expected 125~GeV signal with its mass template shifted to the trial mass (left). The dielectron contribution near $m_Z$ is shown for two disjoint samples (right).}\label{fig:historical-sidebands}
+\end{figure}
+
+\subsection{Electroweak production of four leptons and two jets}\label{sec:ew-check}
+
+The nominal non-Higgs electroweak $4\ell jj$ prediction uses direct generation with MadGraph. For each same-flavour final state we integrate all 876 phase-space channels, averaging independent integrations of each channel before summing their contributions. The $4e$ and $4\mu$ samples contain 313,257 and 323,358 events with signed weights. Their effective event counts, $(\sum_i w_i)^2/\sum_i w_i^2$, are 4,771 and 8,189. The $2e2\mu$ sample contains 2,500 unweighted events. Every generated hard event enters the detector calculation once.
+
+As a cross-check we use 50,010 events generated with an auxiliary $Hjj$ process in intervals of the true four-lepton mass from 65 to 425~GeV. At each phase-space point we reweight by the ratio of the complete non-Higgs and auxiliary squared matrix elements, with the signed generator weight and the colour connections of the continuum. We apply the same shower and lepton selection in both calculations. Samples generated below 90 or above 185~GeV give no events in the reconstructed search interval. The normalization of the auxiliary process agrees with the generated hard rates within 0.12\%. Recomputing the continuum weights for all 7,900 source events with a selected candidate in Feynman gauge changes the unitary-gauge rate in 120--130~GeV by $-0.015\%$.
+
+For a comparison before showering we require $p_{T,\ell}>6$~GeV, $|\eta_\ell|<3$ and two opposite-sign, same-flavour pairs, with the larger pair mass between 60 and 110~GeV and the smaller above 6~GeV. The two predictions in this region differ by 1.9 combined Monte Carlo standard errors (Table~\ref{tab:ew4ljj-comparison}). The parton distributions and generation cuts are common, while the default factorization scales can differ through the generator's clustering of the two hard processes. In the importance-sampled calculation a single collision near 157~GeV gives 59\% of the accepted cross section over the full search range. Raising the hard-jet $p_T$ threshold from 10 to 15 or 20~GeV gives 96.1\% or 94.4\% of the reference rate in 120--130~GeV. The contribution below the generation threshold is uncertain.
+
+\begin{table}[tbp]\centering
+\caption{Electroweak $4\ell jj$ cross sections in ab, summed over the three lepton flavours. The first row uses the loose parton-level cuts in the text. The remaining rows use reconstructed leptons with the historical selection. The last row uses 123--127~GeV in $4e$ and 122.5--127.5~GeV in $2e2\mu$ and $4\mu$. The errors describe finite event statistics.}\label{tab:ew4ljj-comparison}
+\begin{tabular}{@{}lrr@{}}\toprule
+Selection & Direct generation [ab] & Importance sampling [ab] \\ \midrule
+Parton level, $116\leq m_{4\ell}^{\rm hard}<134$~GeV & $27.1\pm4.1$ & $42.1\pm6.7$ \\
+Reconstructed, 110--160~GeV & $7.3\pm1.6$ & $31\pm19$ \\
+Reconstructed, 120--130~GeV & $0.189\pm0.035$ & $1.159\pm0.160$ \\
+Discovery windows at 125~GeV & $0.121\pm0.032$ & $0.649\pm0.143$ \\
+\botrule\end{tabular}
+\end{table}
+The flavour-dependent discovery windows at 125~GeV contain 24 directly generated $4e$ events, 27 $4\mu$ events and zero $2e2\mu$ events. The empty mixed-flavour sample accounts for 77\% of the difference between the two central predictions. For a generated cross section of 2.29~fb and 2,500 events, the one-sided 95\% upper limit in this channel is 0.00274~fb. It includes the importance-sampled estimate of 0.000409~fb. The small electroweak contribution to the total prompt background limits the effect of this uncertainty on the combined reach (Section~\ref{sec:results}).
+
+\subsection{Comparisons with LHC design projections and collision data}\label{sec:lhc-design-checks}
+
+The 14~TeV ATLAS design study provides independent tests of signal acceptance and continuum normalization~\cite{ATLAS:2008Perf}. We generate 180,000 diphoton events, fix the combined identification and mass-window efficiency at 120~GeV and test the selection at 130 and 140~GeV. The efficiencies of $(37.34\pm0.33)\%$ and $(38.54\pm0.45)\%$ compare with ATLAS's 38\% and 39\%. Applying the 120~GeV efficiency to the cone-isolated prompt continuum gives 553~fb in the counting window, compared with 562~fb. Applying the counting prescription to ATLAS's published inputs gives $2.61\sigma$ at 120~GeV and 10~fb$^{-1}$, consistent with the quoted $2.6\sigma$.
+
+For the ATLAS four-lepton selection we generate 10,000 direct gluon-fusion decays at each of 120, 130 and 140~GeV. Requiring four true leptons with $p_T>5$~GeV and $|\eta|<2.7$ gives efficiencies of 52.5, 57.7 and 61.2\%, compared with 58.4, 63.3 and 66.2\% for the ATLAS mixture of gluon fusion and vector-boson fusion. We use the ATLAS production rates and calibrate the remaining lepton response separately by flavour at 130~GeV. At the two independent masses of 120 and 140~GeV the predicted accepted cross sections are 0.251 and 1.364~fb, about 10\% below the ATLAS values of 0.281 and 1.511~fb.
+
+Using the CMS design-study rates, selection efficiencies and continuum densities for a 120~GeV Higgs at 14~TeV gives 351 signal and 7,120 background events within 1~GeV of the peak at 20~fb$^{-1}$~\cite{CMS:2006TDR}. CMS quoted approximately 350 and 7,000. Among four tabulated counting windows, the lowest median $5\sigma$ luminosity in our Poisson calculation is 29.4~fb$^{-1}$ for a known background. Including the quoted uncertainties in the continuum shape (0.5\%) and sideband statistics (0.4\% at 20~fb$^{-1}$) gives 44.4~fb$^{-1}$. CMS obtained 27.4 and 48.7~fb$^{-1}$ with optimized windows and simulated experiments, and 22.8~fb$^{-1}$ in its twelve-category analysis with systematic uncertainties.
+
+Run~1 collision data test the assumed jet contribution to the diphoton sample. Integrating the ATLAS decomposition over 100--160~GeV gives dijet fractions of 1.76\% and 2.54\% at 7 and 8~TeV. Restricting the interval to 120--130~GeV gives 1.54\% and 2.37\%~\cite{ATLAS:2012Comp,ATLAS:2012yve}. For the SSC selection without the angular cut in Appendix~\ref{sec:modern-reference}, the corresponding fractions are 31.75\% and 31.61\% in the wide and narrow intervals. The change of mass window is small in each analysis (Fig.~\ref{fig:historical-lhc-fakes}). A separate sample of 600,000 Born-level SSC dijets with the angular selection gives $(0.175\pm0.004)$ times the all-quark yield when we assign fake rates by outgoing parton flavour. Fixing the photon--jet and dijet normalizations to the 7~TeV ATLAS data and extrapolating to 8~TeV gives a dijet fraction of 1.83\%, compared with the measured $(2.6\pm0.5)\%$. This comparison also depends on the calibration sample and on differences in the photon identification used at the two energies. For prompt diphotons, the cone-isolated 13~TeV data in 118.5--126~GeV give a further test of the continuum~\cite{ATLAS:2021Diphoton}. DIPHOX and NNLOJET are 29\% and 6\% below the measurement, while SHERPA is 4\% above it.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=.90\linewidth]{figures/historical-lhc-fakes.pdf}
+\caption{Dijet fractions in the published ATLAS diphoton decomposition and SSC simulations for two intervals in $m_{\gamma\gamma}$. The SSC shower sample in this comparison uses the selection without the angular cut. The Born-level extrapolations test the effect of jet flavour and calibration at 7~TeV.}\label{fig:historical-lhc-fakes}
+\end{figure}
+
+For the CMS discovery analysis we use separate 7 and 8~TeV exposures. Using the published diphoton yields and effective mass resolutions, the expected local significance at 125~GeV is $2.45\sigma$ with categories merged separately at each energy and $3.13\sigma$ with the categories fitted separately. The four-lepton signal and continuum yields in the CMS open-data simulation agree with the published yields to within 11\% and 13\%, respectively, by flavour. The simulation gives 1.24 reducible events compared with CMS's data-driven estimate of 4.4. Using the mass distribution in each flavour channel gives $2.98\sigma$ for four leptons and $4.32\sigma$ in combination with diphotons. CMS reports $2.8\sigma$, $3.8\sigma$ and $4.7\sigma$ for diphotons, four leptons and their combination at 125.5~GeV~\cite{CMS:2012qbp}. The CMS fit also uses four-lepton decay kinematics. The opposite signs of the discrepancies in the individual channels account in part for the closer combined result.
+
+In the ATLAS four-lepton data we use the fraction of the all-mass reducible background in 120--130~GeV measured in $4\mu$ to predict 1.23 events in $2e2\mu$ and 1.06 in $4e$, using ATLAS's all-mass normalizations. ATLAS gives 1.27 and 1.09, respectively. As a separate check we apply the ratio of continuum to signal in the CMS simulation to the ATLAS Higgs expectation, by flavour and energy. The resulting continuum estimates are 1.18, 1.30 and 0.45 events in $4\mu$, $2e2\mu$ and $4e$, compared with ATLAS's 1.12, 0.80 and 0.44. The mixed-flavour result illustrates the uncertainty in transferring selection efficiencies between experiments~\cite{ATLAS:2012yve,CMS:2012qbp}.

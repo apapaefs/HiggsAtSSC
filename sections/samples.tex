@@ -1,63 +1,41 @@
-\subsection{Higgs production and decay}\label{sec:production}
+\subsection{Higgs boson signal}\label{sec:production}
 
-We simulate proton--proton collisions at $\sqrt{s}=40$~TeV with $m_H=125$~GeV. Table~\ref{tab:production} gives the production cross sections before Higgs decay or selection. The historical selection includes seven Higgs production samples in each decay channel. For the modern classifier comparison we use the earlier inclusive diphoton templates from gluon fusion, \(W^\pm H\) and \(t\bar tH\). We accept diphotons irrespective of the decays of the other particles in the event. Bottom-quark fusion gives approximately 2.77~pb before Higgs decay. We estimate its possible contribution in Section~\ref{sec:historical}.
+Table~\ref{tab:production} lists the seven production samples used in both decay channels of the primary analysis at $\sqrt{s}=40$~TeV and $m_H=125$~GeV. Gluon fusion accounts for most of the production cross section. We generate its kinematics at next-to-next-to-leading order (NNLO) in QCD matched to a parton shower using POWHEG MiNNLO$_{\mathrm{PS}}$~\cite{Monni:2019whf}. The inclusive normalization is the iHixs prediction at N$^3$LO in QCD in the heavy-top effective theory~\cite{Dulat:2018bfe}. We set the renormalization and factorization scales to $m_H/2$ and use $\alpha_s(m_Z)=0.118$ and the NNPDF4.0 approximate N$^3$LO parton distributions with QED evolution~\cite{NNPDFQED}. The seven-point scale variation changes the inclusive rate by $^{+1.57}_{-9.24}$~pb and the standard deviation of the 100 PDF replicas is 1.92~pb. Variations of the gluon-fusion normalization are common to both decay channels. Each background has its own cross section.
 
-\begin{table}[htbp]
-\caption{Signal samples for one 40~TeV experiment. All samples are showered. The gluon-fusion rate is calculated at N$^3$LO in QCD in the heavy-top effective theory. Other rates use the order of the corresponding hard calculation. The $4\ell$ label denotes $4e$, $4\mu$ and $2e2\mu$.}\label{tab:production}
-\begin{tabular}{@{}lrll@{}}
+\begin{table}[tbp]\centering
+\caption{Inclusive Higgs production cross sections before decay and event selection for proton--proton collisions at 40~TeV and $m_H=125$~GeV. The gluon-fusion row distinguishes the prediction used for event kinematics from the inclusive normalization.}\label{tab:production}
+\begin{tabular}{@{}lrl@{}}
 \toprule
-Production process & $\sigma$ [pb] & Hard event generation & Higgs decays simulated \\
+Production process & $\sigma$ [pb] & Hard event generation \\
 \midrule
-Gluon fusion & 226.82 & POWHEG MiNNLO$_{\rm PS}$ & $\gamma\gamma$, $4\ell$ \\
-Vector-boson fusion & 22.30 & POWHEG, NLO QCD & $\gamma\gamma$, $4\ell$ \\
-$W^+ H$ & 3.271 & MC@NLO & $\gamma\gamma$, $4\ell$ \\
-$W^- H$ & 2.389 & MC@NLO & $\gamma\gamma$, $4\ell$ \\
-$q\bar q\to ZH$ & 3.205 & MC@NLO & $\gamma\gamma$, $4\ell$ \\
-$gg\to ZH$ & 0.459 & Loop-induced LO & $\gamma\gamma$, $4\ell$ \\
-$t\bar t H$ & 5.469 & MC@NLO & $\gamma\gamma$, $4\ell$ \\
+Gluon fusion & 226.82 & MiNNLO$_{\mathrm{PS}}$ (N$^3$LO normalization) \\
+Vector-boson fusion & 22.30 & POWHEG, NLO QCD \\
+$W^+H$ & 3.271 & MC@NLO \\
+$W^-H$ & 2.389 & MC@NLO \\
+$q\bar q\to ZH$ & 3.205 & MC@NLO \\
+$gg\to ZH$ & 0.459 & Loop-induced LO \\
+$t\bar tH$ & 5.469 & MC@NLO \\
 \botrule
 \end{tabular}
 \end{table}
 
-For gluon fusion we take the Higgs kinematics from the NNLO QCD calculation matched to a parton shower in POWHEG MiNNLO$_{\rm PS}$~\cite{Monni:2019whf}. We normalize the sample to the inclusive iHixs prediction~\cite{Dulat:2018bfe} in the heavy-top limit, with $\mu_R=\mu_F=m_H/2$, $\alpha_s(m_Z)=0.118$ and the NNPDF4.0 approximate N$^3$LO parton distributions including QED evolution~\cite{NNPDFQED}. The seven-point scale variation changes the 226.82~pb rate by $-9.24$ to $+1.57$~pb. The standard deviation of the 100 PDF replicas is 1.92~pb. We apply each corresponding shift coherently to gluon fusion in the two decay channels. This calculation includes pure QCD corrections. Scaling all gluon-fusion events by the same factor preserves the shapes and the perturbative accuracy of the simulated distributions. We generate the quark-initiated $WH$ and $ZH$ samples and $t\bar t H$ with MadGraph5\_aMC@NLO~\cite{Alwall:2014hca}. Herwig~7.3 models the parton shower, hadronization and underlying event~\cite{Herwig73}.
+Vector-boson fusion (VBF) is generated with POWHEG at next-to-leading order (NLO) in QCD. We generate quark-initiated $WH$ and $ZH$ production and $t\bar tH$ with MadGraph5\_aMC@NLO~\cite{Alwall:2014hca}, and the loop-induced $gg\to ZH$ contribution at its leading order (LO). Herwig~7.3 provides the parton shower, hadronization and underlying event~\cite{Herwig73}. The search is inclusive in the decay of particles produced in association with the Higgs boson. Bottom-quark fusion is evaluated separately as a small correction to the diphoton yield (Section~\ref{sec:historical}).
 
-\paragraph{Branching fractions and event yields.}\label{sec:decays}
-For the generated Higgs mass we adopt the reference values quoted at $125.09$~GeV, $\mathcal B(H\to\gamma\gamma)=2.27\times10^{-3}$ and $\mathcal B(H\to ZZ^*\to4\ell)=1.251\times10^{-4}$ for electrons and muons~\cite{LHCHiggsCrossSectionWorkingGroup:2016ypw}. For a production mode $i$, decay $f$ and category $c$, the expected signal yield is
+For production mode $i$ and final state $f$, the expected number of signal events in category $c$ is
 \begin{equation}
-  S_{ic} = \mathcal L\,\sigma_i\,\mathcal B(H\to f)\,(A\epsilon)_{ic}.
-  \label{eq:signalyield}
+ S_{ic}=\mathcal{L}\,\sigma_i\,\mathcal{B}(H\to f)\,(A\epsilon)_{ic}\,,
+ \label{eq:signalyield}
 \end{equation}
-Here $(A\epsilon)_{ic}$ is the fraction of decays in that mode that enter the category, including reconstruction and selection. For example, gluon fusion gives about $515$ diphoton decays per $\mathrm{fb}^{-1}$ before any cuts. Forcing this rare decay in the simulation improves the precision on $(A\epsilon)_{ic}$. The physical branching fraction enters the yield once. In the $WH$ and $t\bar tH$ diphoton samples the associated particles decay with their shower branching fractions, which include leptons from $\tau$ decays. For $4\ell$ we generate direct four-body Higgs decays with MadSpin~\cite{MadSpin} and normalize the three flavour samples to fractions $0.2631$, $0.2631$ and $0.4737$ of the total $4\ell$ rate, respectively, from integrations of the four-body matrix elements.
+where $\mathcal{L}$ is the integrated luminosity and $(A\epsilon)_{ic}$ is the fraction of simulated decays passing the geometrical, reconstruction and selection requirements. We force the decay of interest to determine this fraction for each production mode. The physical branching fractions are $2.27\times10^{-3}$ for $\gamma\gamma$ and $1.251\times10^{-4}$ for $4\ell$, using the reference values at 125.09~GeV~\cite{LHCHiggsCrossSectionWorkingGroup:2016ypw}. For example, gluon fusion alone produces about 515 diphoton decays per fb$^{-1}$ before selection. For four leptons we generate four-body Higgs decays with MadSpin~\cite{MadSpin}. Integrating the decay matrix elements gives fractions of 0.2631 each for $4e$ and $4\mu$, and 0.4737 for $2e2\mu$.
 
-\subsection{Continuum and reducible backgrounds}\label{sec:mcbackgrounds}
+\subsection{Background samples}\label{sec:mcbackgrounds}
 
-\paragraph{Inclusive diphotons.}
-We generate prompt $\gamma\gamma$, $\gamma+$jet and Drell--Yan $e^+e^-$ production at NLO in QCD with MC@NLO matching. The last two samples contribute when a jet or an electron passes the photon identification. The continuum $gg\to\gamma\gamma$ amplitude first contributes through a quark loop. We generate its squared amplitude separately at LO, excluding Higgs diagrams. For two jets misidentified as photons we use inclusive Herwig minimum-bias events, normalized to their inelastic cross section and weighted by the two jet-to-photon probabilities. Each background uses its own normalization. We neglect interference between the Higgs resonance and the continuum.
+In the diphoton channel, the dominant prompt background comprises direct photon pairs simulated at NLO in QCD with MC@NLO matching, and the separately generated loop-induced $gg\to\gamma\gamma$ contribution at LO. Higgs diagrams are excluded from the gluon continuum, and interference with the Higgs signal is neglected. The smaller $W\gamma\gamma$, $Z\gamma\gamma$ and $t\bar t\gamma\gamma$ samples require two photons from the hard process and are inclusive in the decays of the associated particles. This definition omits configurations in which one of these two photons arises only from hard radiation in a decay.
 
-For the historical selection we also generate the tree-level leptonic $W\gamma$ and $Z/\gamma^*\gamma$ final states, including photon radiation from the leptons. They enter the diphoton sample if an electron passes photon identification. The $W\gamma\gamma$, $Z\gamma\gamma$ and $t\bar t\gamma\gamma$ samples use two photons in the hard production process with inclusive decays of the associated particles. This prescription omits two-photon final states populated only by hard radiation in a decay. We give the selected cross section of each process in Table~\ref{tab:historical-photon-background}.
+The reducible diphoton backgrounds arise when a jet or an electron passes photon identification. They are modelled with NLO $\gamma+$jet and Drell--Yan $e^+e^-$ samples, dijets from minimum-bias Herwig events normalized to the inelastic cross section, and tree-level $W\gamma$ and $Z/\gamma^*\gamma$ production with leptonic decays. The latter include radiation from the charged leptons. The selection and misidentification probabilities determine how much of each process enters the mass spectrum.
 
-\paragraph{Four leptons.}
-The quark-initiated continuum uses NLO QCD with MC@NLO matching. A separate loop-induced $gg\to4\ell$ sample supplies the leading gluon contribution. Both include off-shell neutral-current amplitudes and the interference between lepton pairings for identical flavours, with $90<m_{4\ell}^{\rm hard}<180$~GeV at generation. We also simulate $(Z/\gamma^*)b\bar b$ with $Z/\gamma^*\to e^+e^-,\mu^+\mu^-$ and dileptonic $t\bar t$ at LO to constrain the contribution from nonprompt leptons in heavy-flavour decays.
+For four leptons, we simulate the quark-initiated neutral-current continuum at NLO in QCD with MC@NLO matching and the loop-induced $gg\to4\ell$ continuum at LO. Both samples include off-shell photons and interference between the possible lepton pairings for identical flavours. The generated four-lepton mass range is 90--180~GeV. Additional prompt components are $t\bar t Z$ with dileptonic top decays, leptonic $WWZ$, $WZZ$ and $ZZZ$ production, and $ZZZ$ with one invisible $Z$ decay.
 
-For the historical four-lepton search we add $t\bar t Z$ with dileptonic top decays and the leptonic $WWZ$, $WZZ$ and $ZZZ$ final states. We include $ZZZ$ with one invisible $Z$ decay. A separate Born calculation of non-Higgs electroweak $pp\to 4\ell jj$ includes resonant hadronic weak-boson decays, nonresonant diagrams and their interference for the specified external state. The generated jet partons have $p_T>10$~GeV, $|\eta|<5$ and $\Delta R_{jj}>0.4$. This definition uses the four light quark flavours. The interference with QCD-induced $4\ell jj$, incoming photons and additional decays through $\tau$ leptons lie outside this calculation. For the reducible backgrounds, we supplement the heavy-flavour samples with $Z/\gamma^*+$light or charm jets, $WZ+$jet and $Z/\gamma^*\gamma$. Their jet and photon candidates also enter the detector misidentification tests in Section~\ref{sec:historical-inference}.
+The non-Higgs electroweak $4\ell jj$ background is generated at tree level with four light quark flavours. The outgoing partons satisfy $p_T>10$~GeV, $|\eta|<5$ and $\Delta R_{jj}>0.4$. The amplitude includes resonant hadronic $W$ and $Z$ decays and their interference with the other electroweak diagrams for the same final state. The separate triboson samples contain only leptonic or invisible boson decays, so these hadronic resonances enter once. The calculation omits interference with QCD-induced $4\ell jj$, photon-initiated reactions and decays through $\tau$ leptons in this component. We use independent samples generated directly for each lepton flavour in the nominal result and test them against a second calculation using importance sampling (Appendix~\ref{sec:channel-validation}).
 
-\subsection{13~TeV LHC four-lepton cross-check}\label{sec:lhc-validation}
-
-We check the simulation against the CMS particle-level definition for \(H\to4\ell\) at 13~TeV~\cite{CMS:2021ugl}. We generate 231,000 hard events for the seven signal samples and the two continuum processes, of which 230,966 complete the shower. We apply the CMS requirements at \(105<m_{4\ell}<140\)~GeV. Electrons and muons must originate from the hard process or from a Higgs, \(W\) or \(Z\) boson. We exclude leptons from hadron and \(\tau\) decays. We dress the leptons with photons radiated from their decay lineage within \(\Delta R<0.3\) and include photons from hadron decays in the isolation sum.
-
-The gluon-fusion acceptance is 40.48\% in our simulation and 40.20\% in the CMS calculation. The largest relative difference is 6.54\%, for \(t\bar tH\) (Table~\ref{tab:cms-validation}). This comparison tests our event generation, shower and fiducial lepton definition at particle level. The SSC detector response enters separately in Section~\ref{sec:gemresponse}.
-
-\begin{table}[htbp]
-\caption{Comparison of 13~TeV particle-level four-lepton fiducial acceptances in the 105--140~GeV mass window against CMS HIG-19-001 (Table~8 of Ref.~\cite{CMS:2021ugl}). Simulation uncertainties reflect finite Monte Carlo statistics.}\label{tab:cms-validation}
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Production mode & CMS [\%] & This simulation [\%] & Relative difference & Effective events \\
-\midrule
-Gluon fusion & 40.20 & $40.48 \pm 0.37$ & $+0.69\%$ & 12\,210 \\
-Vector-boson fusion & 44.50 & $44.98 \pm 0.52$ & $+1.07\%$ & 7\,459 \\
-$WH$ & 32.90 & $33.98 \pm 0.42$ & $+3.29\%$ & 6\,611 \\
-$ZH$ & 34.00 & $36.20 \pm 0.56$ & $+6.48\%$ & 4\,152 \\
-$t\bar{t}H$ & 31.50 & $33.56 \pm 0.85$ & $+6.54\%$ & 1\,541 \\
-\botrule
-\end{tabular}
-\end{table}
+The nonprompt-lepton control samples comprise LO $Z/\gamma^*(\to e^+e^-,\mu^+\mu^-)b\bar b$ and dileptonic $t\bar t$. Further samples of $Z/\gamma^*+$charm or light jets, $WZ+$jet and $Z/\gamma^*\gamma$ constrain the contribution from hadrons or photon conversions reconstructed as leptons. Section~\ref{sec:historical} describes the control selections and Appendix~\ref{sec:instrumental-tests} gives the assumptions used to extrapolate them to the signal regions.

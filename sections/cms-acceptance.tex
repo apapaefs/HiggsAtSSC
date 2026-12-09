@@ -1,0 +1,20 @@
+\subsection{Four-lepton fiducial acceptance at 13~TeV}\label{sec:lhc-validation}
+
+We apply the CMS particle-level definition for $H\to4\ell$ at 13~TeV~\cite{CMS:2021ugl} to an independent simulation. The fiducial region requires $105<m_{4\ell}<140$~GeV. Electrons and muons must originate from the hard interaction or from a Higgs, $W$ or $Z$ decay. Leptons from hadron and $\tau$ decays are excluded. For each lepton, we add the four-momenta of photons it radiates within $\Delta R<0.3$. Photons from hadron decays enter the isolation sum.
+
+Table~\ref{tab:cms-validation} compares the resulting acceptances by production mode. For gluon fusion we obtain $(40.48\pm0.37)\%$, compared with 40.20\% from CMS. The simulation gives acceptances about 6.5\% higher than CMS for $ZH$ and $t\bar tH$, differences of 3.5 and 2.2 combined statistical standard errors, respectively. This comparison tests the event generation, shower and fiducial lepton definition before detector reconstruction.
+
+\begin{table}[htbp]\centering
+\caption{Signal acceptance for the CMS particle-level four-lepton selection at 13~TeV in the 105--140~GeV mass interval. The CMS values are from Table~8 of Ref.~\cite{CMS:2021ugl}. All uncertainties are statistical.}\label{tab:cms-validation}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Production mode & CMS [\%] & This simulation [\%] & Relative difference \\
+\midrule
+Gluon fusion & $40.2\pm0.1$ & $40.48 \pm 0.37$ & $+0.69\%$ \\
+Vector-boson fusion & $44.5\pm0.2$ & $44.98 \pm 0.52$ & $+1.07\%$ \\
+$WH$ & $32.9\pm0.2$ & $33.98 \pm 0.42$ & $+3.29\%$ \\
+$ZH$ & $34.0\pm0.3$ & $36.20 \pm 0.56$ & $+6.48\%$ \\
+$t\bar{t}H$ & $31.5\pm0.4$ & $33.56 \pm 0.85$ & $+6.54\%$ \\
+\botrule
+\end{tabular}
+\end{table}

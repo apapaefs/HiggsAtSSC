@@ -1,59 +1,20 @@
-\subsection{Candidate selections}\label{sec:candidates}
+\subsection{Event selection and background estimates}\label{sec:candidates}
 
-Table~\ref{tab:candidate-selection} gives the reconstructed-object and event requirements for the two decay modes. Photon and electron candidates must lie outside the transition between the barrel and endcap calorimeters, \(1.01<|\eta|<1.16\).
+The classifier analysis uses the parameterised GEM detector response of Section~\ref{sec:gemresponse}. The diphoton signal comprises gluon fusion, \(W^\pm H\) and \(t\bar tH\). All seven production samples in Table~\ref{tab:production} contribute to the four-lepton signal. The photon selection accepts the full range of \(\lvert\cos\theta^*\rvert\), and the four-lepton selection uses a boosted decision tree.
 
-\begin{table}[htbp]
-\caption{Candidate selections at 40~TeV. The thresholds apply to the reconstructed objects. The four-lepton selection uses dressed electrons and muons. The isolation sums and dilepton pairing are defined in the text.}\label{tab:candidate-selection}
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{.33\linewidth}
-                      >{\raggedright\arraybackslash}p{.40\linewidth}@{}}
-\toprule
-Requirement & Inclusive \(\gamma\gamma\) & Four leptons \\
-\midrule
-Objects & Two photon candidates & \(4e\), \(4\mu\) or \(2e2\mu\) quadruplet \\
-\(p_T\) [GeV] & \(p_T^\gamma\geq20\) & \(p_T^\ell>10\), leading \(p_T^\ell>20\) \\
-\(|\eta|\) & \(0.1<|\eta|<2.5\) & \(|\eta|<2.5\) \\
-Isolation & Veto a jet with \(p_T^j\geq10\)~GeV within \(\Delta R<0.4\) of a genuine photon &
-\(\sum E_T<5\)~GeV within \(\Delta R<0.35\) of each lepton \\
-Additional cuts & --- & \(40<m_{Z_1}<120\)~GeV, \(12<m_{Z_2}<120\)~GeV, classifier score \(\geq0.488\) \\
-\botrule
-\end{tabular}
-\end{table}
+\paragraph{Diphotons.}\label{sec:photonselection}
+We select the two highest-\(p_T\) photon candidates with \(p_T\geq20\)~GeV and \(0.1<|\eta|<2.5\), excluding \(1.01<|\eta|<1.16\). A jet with \(p_T\geq10\)~GeV within \(\Delta R<0.4\) of a genuine photon causes the photon to fail isolation. The shower-identification efficiency is 0.90 per genuine photon. The electron-veto efficiency for a genuine photon is 0.96, falling to 0.86 within 10~GeV of the \(Z\) pole.
 
-\subsubsection{Inclusive diphotons}\label{sec:photonselection}
+Five processes contribute to the predicted background in \(120<m_{\gamma\gamma}<130\)~GeV. The direct diphoton continuum contributes 3645~fb and the gluon box contributes 744~fb. A jet misidentified as a photon gives 1863~fb from \(\gamma+\mathrm{jet}\) events. Two misidentified jets give 2891~fb from dijet events, or 31.6\% of the total. This estimate sums over eligible pairs and assigns each jet the independent quark-jet misidentification probability. Using the gluon-jet probability for both jets reduces this contribution by more than a factor of ten. Drell--Yan production adds 2.21~fb when two electrons pass photon identification. The probability for each electron to evade the tracker veto is 0.020, dropping to 0.0015 near the \(Z\) pole, and the shower-identification efficiency is 0.90.
 
-For genuine diphotons we form \(m_{\gamma\gamma}\) from the two highest-\(p_T\) isolated photon candidates in the fiducial region and weight the pair by its identification probability. For each photon near the Higgs peak, the shower-identification efficiency is 0.90 and the electron-veto efficiency is 0.96. The latter falls to 0.86 within 10~GeV of the \(Z\) mass. The fiducial and isolation requirements determine the angular acceptance in this category.
+\paragraph{Four leptons.}\label{sec:fourleptonselection}
+We dress each electron and muon with photons within \(\Delta R<0.1\), assigning each photon to the nearest lepton. Each lepton must satisfy \(p_T>10\)~GeV and \(|\eta|<2.5\), and the leading lepton must satisfy \(p_T>20\)~GeV. Electrons are subject to the same calorimeter transition-region veto as photons. For each lepton the transverse energy from other stable visible particles with \(E_T>0.5\)~GeV in \(\Delta R<0.35\) must sum to less than 5~GeV, excluding its dressing photons. We use an electron identification efficiency of 0.90 and a muon efficiency of \(0.85\times0.95\) for geometrical coverage and tracking. We smear the signed muon curvature using the GEM momentum resolution. The trigger efficiencies are 0.98 in \(4e\) and 0.99 in \(2e2\mu\) and \(4\mu\).
 
-\subsubsection{Four leptons}\label{sec:fourleptonselection}
+We form two disjoint opposite-sign, same-flavour pairs. The pair closest in mass to the \(Z\) pole is denoted \(Z_1\). We require \(40<m_{Z_1}<120\)~GeV and \(12<m_{Z_2}<120\)~GeV. Every lepton pair must satisfy \(\Delta R>0.02\) and every opposite-sign pair must have a mass above 4~GeV. The nine classifier inputs are the two dilepton masses, the four lepton transverse momenta ordered by \(p_T\), the transverse momentum and absolute rapidity of the quadruplet, and the smallest separation between any two leptons. The reconstructed four-lepton mass is reserved for the resonance search.
 
-We dress each electron or muon by adding the four-momenta of final-state photons within \(\Delta R<0.1\), assigning each photon to the nearest lepton. This recovers radiation close to the charged lepton. The isolation sum in Table~\ref{tab:candidate-selection} uses stable particles with \(E_T>0.5\)~GeV and excludes the candidate, its dressing photons and neutrinos. We use an electron identification efficiency of 0.90. For muons, the product of the active geometrical coverage (0.85) and the tracking efficiency (0.95) gives 0.8075. For muon momenta we use the GEM curvature resolution. The trigger efficiencies are 0.98 for \(4e\) and 0.99 for \(4\mu\) and \(2e2\mu\).
+We train the boosted decision tree with XGBoost~\cite{XGBoost} on events in \(105<m_{4\ell}<140\)~GeV. We divide the simulations by event into training (60\%), validation (20\%) and test (20\%) samples. We choose the minimum classifier score of 0.488 on the validation sample. We measure the selected rates using the independent test events and an additional quark-continuum sample. In \(120<m_{4\ell}<130\)~GeV the cross sections before the classifier requirement are 2.195~fb for signal and 0.351~fb for the quark- and gluon-initiated continuum. After the requirement they are 1.669 and 0.126~fb, respectively. Thus the signal-to-background ratio increases from 6.25 to 13.3. The gluon-initiated continuum contributes 0.0068~fb after the classifier requirement.
 
-We form two disjoint, opposite-sign, same-flavour lepton pairs and label the pair closest to the \(Z\) mass as \(Z_1\). We apply the dilepton mass windows in Table~\ref{tab:candidate-selection}. All six lepton pairs in the quadruplet must satisfy \(\Delta R>0.02\), and every opposite-sign pair must have mass above 4~GeV. Before multivariate selection, these rectangular fiducial cuts yield 2.195~fb of signal over 0.351~fb of continuum background ($S/B = 6.25$) in the 120--130~GeV mass window.
+\paragraph{Background constraints.}\label{sec:backgrounds}
+At 125~GeV we constrain the diphoton continuum by fitting the exponential of a quadratic in mass to the 105--120 and 130--160~GeV sidebands. The prediction for the ten excluded 1~GeV bins gives \(\chi^2=6.27\) for ten degrees of freedom (\(p=0.79\)). Fitting a signal component to the background alone gives \(-0.079\pm0.078\) times the expected inclusive Higgs yield. The uncertainty is the Monte Carlo standard error, including correlations among candidate assignments from the same generated collision.
 
-We train a boosted decision tree (XGBoost~\cite{XGBoost}) on events with \(105<m_{4\ell}<140\)~GeV. Its inputs are the two dilepton masses, the four lepton transverse momenta ordered by \(p_T\), the transverse momentum and absolute rapidity of the quadruplet, and the smallest lepton-pair \(\Delta R\). We reserve \(m_{4\ell}\) for the mass search. We fix the score threshold at 0.488 on a validation sample and evaluate the rate on independent test events in a window \(|m_{4\ell}-m_H|<5\)~GeV about each tested mass. At 125~GeV, comparing the selected cross sections with the fiducial estimates from the separate event samples gives approximate efficiencies of 76.0\% for signal and 35.8\% for the continuum. After the classifier cut we obtain $S/B = 13.3$.
-
-\subsection{Background estimates and control regions}\label{sec:backgrounds}
-
-\begin{table}[htbp]
-\caption{Inclusive diphoton background cross sections at 40~TeV after reconstruction, integrated over \(120<m_{\gamma\gamma}<130\)~GeV. The total is calculated before rounding.}\label{tab:photon-backgrounds}
-\begin{tabular*}{.87\linewidth}{@{\extracolsep{\fill}}lr@{}}
-\toprule
-Process & \(\sigma\) [fb] \\
-\midrule
-Prompt \(\gamma\gamma\) & 3644.87 \\
-Loop-induced \(gg\to\gamma\gamma\) & 744.28 \\
-\(\gamma+\)jet & 1862.50 \\
-Dijets, two \(j\to\gamma\) & 2890.62 \\
-Drell--Yan, two \(e\to\gamma\) & 2.21 \\
-\midrule
-Total & 9144.49 \\
-\botrule
-\end{tabular*}
-\end{table}
-
-\paragraph{Inclusive diphotons.}
-Table~\ref{tab:photon-backgrounds} gives the simulated composition under the Higgs peak. Photon-plus-jet and dijet events enter when one or both jets pass photon identification. We use flavour-dependent probabilities for a jet to pass both isolation and identification. In the dijet sample we sum over eligible pairs, assign the quark-jet probability to both jets, and assume independent misidentification. Using the gluon-jet probability for both jets reduces the dijet rate by more than an order of magnitude. A positive correlation between the two misidentifications could increase it. Drell--Yan events contribute when both electrons pass photon identification, with a tracker-veto misidentification probability of 0.020 in the continuum (0.0015 within 10~GeV of $m_Z$) times the 0.90 shower-identification efficiency. The historical calculation in Section~\ref{sec:historical} also includes electroweak and top-associated photon samples. The rates in this table specify the modern classifier comparison.
-
-For the inclusive calibration at 125~GeV, we fit the exponential of a quadratic in mass to the simulated continuum in the 105--120 and 130--160~GeV sidebands. We then test how well it predicts the ten withheld 1~GeV bins in 120--130~GeV. The comparison gives \(\chi^2=6.27\) for 10 degrees of freedom (\(p=0.79\)). A fit allowing a signal-shaped component in background alone gives \(-0.082\pm0.081\) times the reference gluon-fusion Higgs yield. With the full inclusive signal template, including \(WH\) and \(t\bar tH\), the corresponding result is \(-0.079\pm0.078\) times that signal. We group all photon assignments of a single simulated collision when computing the bin-to-bin covariance. This propagates the finite simulation precision into the peak estimate.
-
-\paragraph{Four leptons.}
-The selected four-lepton signal and the quark- and gluon-initiated continuum in 120--130~GeV have cross sections of 1.669 and 0.126~fb, respectively. At leading order, $gg\to 4\ell$ supplies 0.0068~fb (about 5.4\% of the continuum). The simulated gluon sample has few events in this window. We test the contribution of nonprompt leptons from heavy flavour with three independent samples, \(Z/\gamma^*(\to ee)b\bar b\), \(Z/\gamma^*(\to\mu\mu)b\bar b\) and dileptonic \(t\bar t\). None of three million unbiased generated events passes the final selection. A separate sample of 100,000 events per process, generated with biased heavy-hadron decays, also gave zero candidates in the mass window. Using the cross section and exposure of each unbiased sample, the joint 95\% upper bound on their sum is 0.546~fb, with failed showers assigned zero acceptance. The central model uses the continuum alone. The upper-background scenario uses 0.671~fb in the window. The control constrains the integrated rate and supplies no heavy-flavour mass shape.
+The nominal four-lepton background consists of the quark- and gluon-initiated continua. We constrain a possible heavy-flavour contribution with independent samples of \(Z/\gamma^*(\to e^+e^-)b\bar b\), \(Z/\gamma^*(\to\mu^+\mu^-)b\bar b\) and dileptonic \(t\bar t\). None of the three million generated events passes the final selection in the Higgs mass window. Accounting for the simulated exposure of each sample and assigning zero acceptance to failed showers gives a joint one-sided 95\% upper bound of 0.546~fb on these three processes. This bound constrains the integrated rate in the window.

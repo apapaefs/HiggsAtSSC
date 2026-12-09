@@ -1,24 +1,13 @@
-\subsection{Selected kinematic distributions}\label{sec:observables}
+\subsection{Kinematic distributions and selected yields}\label{sec:observables}
 
-Consider first the two photon momenta in the transverse plane. The smaller of the two, \(p_T^{\gamma_2}\), determines whether both photons pass the 20~GeV threshold. Their vector sum measures the recoil of the pair. Two energetic photons can therefore have a small \(p_T^{\gamma\gamma}\) if they are back to back and of nearly equal transverse momentum. In the four-lepton channel, \(m_{Z_2}\) is sensitive to the off-shell boson in the signal. The minimum \(\Delta R\) over all six lepton pairs measures the closest separation in the detector, independently of the assignment to \(Z_1\) and \(Z_2\). Figure~\ref{fig:selected-observables} shows these quantities before we select a Higgs mass window.
-
-\newcommand{\observablepanel}[2]{%
-  \begin{minipage}[t]{.48\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{figures/observables/#1.pdf}\par\smallskip
-    {\small #2\par}
-  \end{minipage}%
-}
+Figure~\ref{fig:selected-observables} illustrates two inputs to the four-lepton classifier and the reconstructed mass before and after the score requirement. In signal events the second dilepton pair predominantly arises from an off-shell \(Z\) boson. Its mass and the closest separation between any two leptons distinguish signal from the continuum without using \(m_{4\ell}\) as a classifier input.
 
 \begin{figure}[htbp]
   \centering
-  \observablepanel{diphoton-subleading-pt}{(a) Softer photon, \(p_T^{\gamma_2}\)}
-  \hfill
-  \observablepanel{diphoton-pair-pt}{(b) Diphoton recoil, \(p_T^{\gamma\gamma}\)}
-  \par\medskip
-  \observablepanel{fourlepton-z2-mass}{(c) Second dilepton pair, \(m_{Z_2}\)}
-  \hfill
-  \observablepanel{fourlepton-min-dr}{(d) Closest lepton pair, \(\min\Delta R_{\ell\ell}\)}
-  \caption{Expected kinematic distributions at 2.38~fb\(^{-1}\) in one SSC experiment. In (a) and (b) we show the five diphoton backgrounds and illustrate the signal with gluon fusion. The dashed line gives the signal alone and the solid line includes the background. The four-lepton panels combine \(4e\), \(4\mu\) and \(2e2\mu\) after fiducial selection and before the classifier cut. No events from the three heavy-flavour samples enter these panels. The vertical lines in (a) and (c) indicate the cuts on the softer photon and on the second dilepton mass.}
+  \includegraphics[width=.48\linewidth]{figures/observables/fourlepton-z2-mass.pdf}\hfill
+  \includegraphics[width=.48\linewidth]{figures/observables/fourlepton-min-dr.pdf}
+  \par\smallskip
+  \includegraphics[width=.97\linewidth]{figures/discovery-fourlepton.pdf}
+  \caption{Four-lepton distributions at 2.38~fb\(^{-1}\) for the classifier analysis, summed over the three flavour channels. The upper panels show the second dilepton mass and the smallest lepton-pair separation after fiducial selection. The lower panels show \(m_{4\ell}\) after fiducial selection (left) and in the 120--130~GeV window after the classifier requirement (right). The background comprises the quark and gluon continua. Both were generated with \(90<m_{4\ell}^{\rm hard}<180\)~GeV, which affects migration at the edges of the fiducial spectrum.}
   \label{fig:selected-observables}
 \end{figure}
