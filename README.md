@@ -2,15 +2,18 @@
 
 Build the draft with `latexmk -pdf main.tex` from this directory. The complete LaTeX input, bibliography and displayed figures are included. A rendered copy is in [output/pdf/higgs-ssc-epjplus.pdf](output/pdf/higgs-ssc-epjplus.pdf).
 
-The companion [HiggsSSC analysis](https://github.com/apapaefs/HiggsSSC) supplies the event selections, weighted spectra, validation against earlier experiments, statistical calculations and the startup schedules. Its `paper` submodule pins this manuscript to the corresponding calculation. The historical benchmark uses the complete quark and gluon continuum samples, five rare prompt four-lepton processes and the three flavours of non-Higgs electroweak four-lepton plus two-jet production. The reach table gives the local and global exposures for a single SSC experiment.
+One SSC experiment reaches a 50% probability of global 5σ discovery at **2.117 fb⁻¹** and a 90% probability at **3.369 fb⁻¹** with the nominal background spectra. At 10 fb⁻¹ per design year these exposures correspond to 2.54 and 4.04 months. Using a common threshold that covers the tested diphoton and electroweak four-lepton spectra, 4.62 fb⁻¹ gives 90.47 ± 0.06% discovery probability. [Numerical results and statistical checks](https://github.com/apapaefs/HiggsSSC/tree/18c97900b4369a541121f38d313ac8b03a61418a/discovery/historical/reach/direct-ew)
+
+The companion analysis supplies the event selections, spectra, comparisons with earlier experiments and the startup schedules. Its `paper` submodule pins the manuscript revision. The combined reach uses independent samples for all three flavours of the non-Higgs electroweak four-lepton plus two-jet background. The paper also gives the channel-by-channel results and background variations obtained with the earlier importance-sampled estimate. [HiggsSSC analysis](https://github.com/apapaefs/HiggsSSC)
 
 From the analysis checkout, the following commands rebuild the tables and plots, compare the manuscript inputs with their archived analysis products, and compile the draft.
 
 ```bash
 python3 -m pip install -r discovery/requirements.txt
 python3 student_events.py historical --require-complete --output results/historical-replay
+python3 discovery/historical/reach/direct_ew.py --output results/direct-ew
 git submodule update --init paper
-python3 discovery/historical/paper_inputs.py results/historical-replay paper --weighted-ew
+python3 discovery/historical/paper_inputs.py results/historical-replay paper --weighted-ew --direct-ew-fit results/direct-ew
 latexmk -pdf -cd paper/main.tex
 ```
 
